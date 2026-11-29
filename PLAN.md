@@ -1,81 +1,69 @@
 # Stringus Organization Website — Master Plan
 
 **Organization:** Stringus (`https://stringus.com`)  
-**Base:** Dubai, UAE  
-**Founder:** Shanmuganand Kanniappan  
-**Mission:** Independent B2C consumer technology studio building thoughtful, privacy-respecting apps for real everyday problems.
+**Location:** Dubai, UAE (pre-registration independent IT organization — digital contacts only, no physical street address)  
+**Digital Contacts:** `hello@stringus.com` (organization & ideas) · `tinku@stringus.com` (Tinku Math support)  
+**Mission:** Independent IT and B2C consumer software organization building thoughtful, privacy-respecting apps for real everyday problems.
 
 ---
 
 ## 1. Strategic Direction & Visual Concept
 
-- **Positioning:** Human-first independent B2C software studio — privacy-by-construction, offline-first performance, calm non-punitive UX, and Web + Native mobile reach.
-- **Visual Direction (Phase 2):** *Warm Editorial Tech Studio* (daylight-first surface palette with an intentional deep-ink dark mode, crisp display/body typography via self-hosted `@fontsource` fonts, subtle interactive **Living String** brand motif connecting everyday problems → engineering craft → consumer products, honoring `prefers-reduced-motion`).
+- **Positioning:** Human-first independent B2C software organization — privacy-by-construction, offline-first performance, calm non-punitive UX, and Web + Native mobile reach.
+- **Visual Direction:** *Precision Mineral & Signal Cobalt Workshop* ([DESIGN.md](DESIGN.md)) — bespoke hero composition (`public/images/stringus-hero.webp`), daylight-first surface palette with an intentional deep-ink dark mode, crisp display/body typography via self-hosted `@fontsource-variable` fonts, and a subtle interactive **Resonance String** motif.
 - **Privacy Stance on `stringus.com`:** Zero third-party trackers, zero ad pixels, zero external font CDNs.
 
 ---
 
-## 2. GitHub Initiative Audit & Full Multi-Product Catalog
+## 2. Multi-Product Catalog
 
 Single source of truth lives in `src/data/products.ts`.
 
 ### Core Endorsed Consumer Products
 
-1. **Tinku Math** (`/products/tinku`) — **Status: Live (Web PWA + Android in Google Play Review)**
-   - **Links & IDs:** Web PWA at `https://tinku.stringus.com` · Android `com.stringus.tinku` · Source repo `ShanmuganandK/studyapp`.
-   - **Overview:** Offline-first math practice app for Grades 1–2 (ages 6–8; Grade 3 planned). Includes 36 ready skills across 27 procedural generators, 85 spoken-ready misconception hints, 84 parent coaching tips, and a PIN-gated Parent Zone with JSON export/import.
-   - **Trust Baseline:** 100% on-device `localStorage`, zero accounts, zero ads, zero analytics, zero off-origin requests, zero Android OS permissions.
+1. **Tinku Math** (`/products/tinku`) — **Status: Sole Active Focus · Live Web PWA (`https://tinku.stringus.com`) + Android (`com.stringus.tinku`) in Google Play Review**
+   - Offline-first math practice app for Grades 1–2 (ages 6–8; Grade 3 planned). Includes 36 ready skills across 27 procedural generators, 85 spoken-ready misconception hints, 84 parent coaching tips, and a PIN-gated Parent Zone with JSON export/import.
+   - Trust baseline: 100% on-device `localStorage`, zero accounts, zero ads, zero analytics, zero off-origin requests, zero Android OS permissions.
 
 2. **Stringus Notes** (`/products/notes`) — **Status: Upcoming**
-   - **Overview:** Calm, fast, offline-first personal notes app featuring instant search, distraction-free writing, and zero cloud lock-in.
+   - Calm, fast, offline-first personal notes app featuring instant search, distraction-free writing, and zero cloud lock-in.
 
 3. **Manage Cards / Personal Vault** (`/products/vault`) — **Status: In Exploration**
-   - **Origin Repo:** `ShanmuganandK/PasswordManagerApp` (Android Kotlin + AES-256-GCM encryption + biometric unlock concept + password expiry tracking).
-   - **Architecture & Compliance Note:** Explicitly documents a **PCI-aware, strictly on-device, zero-server vault architecture** — Stringus never transmits, processes, or stores cardholder data or secrets on backend servers.
+   - Evolved from Stringus's internal Android Kotlin security prototype (AES-256-GCM encryption + biometric unlock + password expiry tracking).
+   - Explicitly documents a **PCI-aware, strictly on-device, zero-server vault architecture** — Stringus never transmits, processes, or stores cardholder data or secrets on backend servers.
 
 4. **Nifty 50 Intraday Tracker** (`/products/nifty-tracker`) — **Status: In Exploration**
-   - **Origin Repo:** `ShanmuganandK/Nifty_Intraday_Tracker` (React Native mobile companion).
-   - **Overview:** Focused market-tracking companion for Indian day traders and investors — Nifty 50 quotes, 15-minute intraday charts, previous-day close reference line, volume bars, and live market open/closed indicator without full-brokerage clutter.
+   - Derived from an internal React Native market-companion prototype — 15-minute intraday charts, previous-day close reference line, volume bars, and live market open/closed indicator without brokerage clutter.
 
-5. **Stream Interface / IPTV Player Client** (`/products/stream-interface`) — **Status: Concept / Lab**
-   - **Overview:** Clean, ad-free bring-your-own-playlist streaming **player interface** focused on playback ergonomics, EPG/channel clarity, and cross-device navigation.
-   - **Explicit Boundary Disclosure:** Stringus provides the **player interface only** and does **not** host, supply, curate, or distribute any media streams or content.
+5. **Stream Interface** (`/products/stream-interface`) — **Status: Concept / Lab**
+   - Clean, ad-free bring-your-own-playlist streaming **player interface** focused on playback ergonomics, EPG/channel clarity, and cross-device navigation.
+   - Explicitly discloses that Stringus provides the **player interface only** and does **not** host, supply, curate, or distribute any media streams or content.
 
 ### Stringus Lab & R&D Initiatives (Featured on `/products` and `/about`)
 
-- **Mindcraft Games** (`ShanmuganandK/mindcraft-games`): React Native Expo multi-game casual platform exploring modular mini-games and unified mobile interaction patterns.
-- **Prime Number AI: The Dimensions Project** (`ShanmuganandK/Primenumber_nueral_network`): Experimental neural-network research modeling integers as multi-dimensional arithmetic entities (primorial base endings, parity densities, digit-sum ratios) to study structural prime footprints.
+- **Mindcraft Games:** Multi-game casual mobile platform exploring modular mini-game architecture and consistent mobile interaction patterns.
+- **Prime Number AI: The Dimensions Project:** Experimental ML research modeling integers as multi-dimensional arithmetic entities to study structural prime footprints.
 
 ---
 
-## 3. Extensive Multi-Page Site Map
+## 3. Organization Multi-Page Site Map
 
 | Route | Purpose |
 |---|---|
-| `/` | Organization Home: Living String hero, Mission & Studio Pillars, Interactive Tinku flagship stage, Multi-Product Ecosystem preview, Founder's Note, Contact CTA. |
-| `/products` | Extensive Products Directory with status filters (`All`, `Live`, `Upcoming`, `In Exploration`, `Lab`), privacy badges, endorsement overview, and links to dedicated product pages. |
-| `/products/tinku` | Dedicated Tinku Math showcase (Play Store website target, interactive mode preview, Privacy Nutrition Label, Web PWA & Android status). |
-| `/products/notes` | Upcoming Stringus Notes showcase and early-interest contact CTA. |
-| `/products/vault` | Manage Cards / Personal Vault overview with transparent on-device security & PCI-scope explanation. |
-| `/products/nifty-tracker` | Nifty 50 Intraday Tracker feature showcase & roadmap. |
-| `/products/stream-interface` | Streaming Player Interface concept page with explicit interface-only positioning. |
-| `/about` | Organization story, Dubai/UAE base, B2C engineering standards, and Stringus Lab R&D. |
-| `/founder` (+ `/shan` `301` redirect) | Personal profile of Shanmuganand Kanniappan (Software Architect, Generative AI, filmmaking/short films, quote *"Our Contribution to the Society should be significant!"*, verified social links). |
-| `/privacy` | Organization-level Privacy Commitment (zero third-party tracking on `stringus.com`, links to `https://tinku.stringus.com/privacy.html` for Tinku's app policy). |
-| `/contact` | Contact Us & "Suggest an Everyday Problem" form (Netlify Forms compatible, zero backend/trackers). |
+| `/` | Organization Home: Bespoke hero visual, interactive Resonance String, Tinku Math active-focus showcase + playable specimen, Standard Comparator, Studio Bench Explorer, Organization Ethos, Contact CTA. |
+| `/products` | Extensive Products Directory with URL-synced status filters + Stringus Lab R&D. |
+| `/products/tinku` | Dedicated Tinku Math showcase (Play Store website target, interactive specimen, Privacy Nutrition Label, Web PWA & Android status). |
+| `/products/notes`, `/vault`, `/nifty-tracker`, `/stream-interface` | Dedicated product dossiers preserving required security and boundary disclosures. |
+| `/about` | Organization story, Dubai/UAE base, B2C engineering standards, and R&D lab. |
+| `/privacy` | Organization-level Privacy Commitment (`stringus.com` + pointer to `https://tinku.stringus.com/privacy.html`). |
+| `/contact` | Topic-driven Netlify Forms contact workbench (`/__forms.html` skeleton) + digital mailboxes (`hello@stringus.com`, `tinku@stringus.com`) + Dubai, UAE notice. |
+| `/404.html` | Clean recovery page. |
 
 ---
 
-## 4. Phased Execution Roadmap
+## 4. Confirmed Decisions & Deployment Status
 
-- **Phase 0 — Antigravity Skills Upgrade (Complete):** Installed global UI/UX & engineering skills (`ui-ux-pro-max`, `impeccable`, `frontend-design`, `web-design-guidelines`, `react-best-practices`, `visual-qa`) in `~/.gemini/config/skills/`.
-- **Phase 1 — Local Git & Astro Foundation (Complete):** Initialized local `main` branch (no GitHub remote yet), documented `PLAN.md` & `AGENTS.md`, scaffolded Astro 5 + React + Tailwind v4 + TypeScript with lint/hex/typecheck/Playwright QA guards.
-- **Phase 2 & 3 — Design System & Multi-Page Build (Complete):** Adopted `Precision Mineral & Signal Cobalt Workshop` visual system (`DESIGN.md`), confirmed primary org mailbox `hello@stringus.com` alongside `tinku@stringus.com`, confirmed **Tinku Math** as sole active shipping focus, and built the interactive workbench + 11 static pages.
-- **Phase 4 — Audit, Visual QA & Cutover (In Progress):** Completed `impeccable` critique/audit, `web-design-guidelines` review, multi-viewport Playwright QA, and live `hello@stringus.com` activation; ready to attach GitHub `origin`, push `main`, and configure Netlify `stringus.com` cutover.
-
----
-
-## 5. Confirmed Decisions
-
-1. **Active Product Focus:** Confirmed — **Tinku Math** is Stringus's sole active focus today; upcoming (`Stringus Notes`) and exploratory initiatives (`Manage Cards / Personal Vault`, `Nifty 50 Intraday Tracker`, `Stream Interface`) remain clearly labeled on `/products` and `/about`.
-2. **Organization Mailboxes:** Confirmed — `hello@stringus.com` serves as the organization mailbox alongside `tinku@stringus.com` for Tinku Math app/Play Store support, with `/founder` (plus `/shan` 301 redirect) preserving Shanmuganand Kanniappan's profile.
+1. **Active Product Focus:** **Tinku Math** is Stringus's sole active focus today; bench items remain clearly labeled.
+2. **Organization-Only Posture:** Removed all personal names, personal social handles, personal GitHub links, `/founder`, and `/shan`, while keeping **Dubai, UAE** and digital mailboxes (`hello@stringus.com`, `tinku@stringus.com`) with zero fabricated street address prior to formal registration.
+3. **Skills Installed Globally:** UI/UX skills (`ui-ux-pro-max`, `impeccable`, `frontend-design`, `web-design-guidelines`, `react-best-practices`, `visual-qa`) plus image & visual asset skills (`canvas-design`, `algorithmic-art`, `banner-design`, `brand`, `hero-image-craft`).
+4. **Hosting & Repo:** Deployed via Netlify (`npm run build` → `dist/`) linked to private GitHub repo `ShanmuganandK/Stringus` (`main`).

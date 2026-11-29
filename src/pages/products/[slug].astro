@@ -115,18 +115,6 @@ const softwareJsonLd = isTinku
             <MessageSquare className="h-4 w-4" aria-hidden="true" />
             <span>Ask a question about {product.name}</span>
           </a>
-
-          {product.sourceRepo ? (
-            <a
-              href={product.sourceRepo}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex min-h-12 items-center gap-2 rounded-xl border border-border bg-surface-elevated px-4 py-3 text-sm font-semibold text-ink no-underline transition-colors duration-150 hover:bg-surface-subtle"
-            >
-              <span>Source repository</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-          ) : null}
         </div>
 
         {product.disclosure ? (

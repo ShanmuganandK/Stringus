@@ -26,7 +26,6 @@ export interface Product {
   platforms: string[];
   liveUrl?: string;
   androidPackage?: string;
-  sourceRepo?: string;
   privacyPosture: string;
   privacyFacts: PrivacyFact[];
   highlights: string[];
@@ -38,8 +37,7 @@ export interface Product {
 export interface LabExperiment {
   id: string;
   name: string;
-  repoName: string;
-  repoUrl: string;
+  stage: string;
   stack: string;
   summary: string;
 }
@@ -64,7 +62,6 @@ export const PRODUCTS: Product[] = [
     platforms: ['Web PWA', 'Android (Capacitor 8)'],
     liveUrl: 'https://tinku.stringus.com',
     androidPackage: 'com.stringus.tinku',
-    sourceRepo: 'https://github.com/ShanmuganandK/studyapp',
     privacyPosture:
       '100% on-device storage · 0 accounts · 0 ads · 0 trackers · 0 Android OS permissions',
     privacyFacts: [
@@ -157,13 +154,12 @@ export const PRODUCTS: Product[] = [
     category: 'Personal Security',
     tagline: 'On-device encrypted password and card reference vault.',
     summary:
-      'Evolving from our Android Kotlin PasswordManagerApp prototype featuring AES-256-GCM local encryption, password expiry tracking, and biometric-gated card-based organization.',
+      'Evolving from our internal Android Kotlin security prototype featuring AES-256-GCM local encryption, password expiry tracking, and biometric-gated card-based organization.',
     problemStatement:
       'Many everyday users keep sensitive credentials and reference details scattered in unencrypted notes or rely on subscription clouds they do not want holding personal secrets.',
     approach:
-      'Building on the PasswordManagerApp Kotlin foundation (AES-256-GCM encryption, expiry alerts, structured notes, and biometric unlock), any Stringus evolution keeps keys and encrypted vaults strictly on the user’s device.',
+      'Building on Stringus’s internal Android Kotlin vault prototype (AES-256-GCM encryption, expiry alerts, structured notes, and biometric unlock), any future evolution keeps keys and encrypted vaults strictly on the user’s device.',
     platforms: ['Android (Kotlin Prototype)'],
-    sourceRepo: 'https://github.com/ShanmuganandK/PasswordManagerApp',
     privacyPosture: 'Zero-server local encryption (AES-256-GCM) · No cloud card storage',
     privacyFacts: [
       { label: 'Encryption Standard', value: 'AES-256-GCM on device' },
@@ -200,13 +196,12 @@ export const PRODUCTS: Product[] = [
     category: 'Market Companion',
     tagline: 'Clean Nifty 50 intraday tracking without brokerage clutter.',
     summary:
-      'Inspired by our React Native Nifty_Intraday_Tracker initiative, combining intraday 15-minute price charts, previous-day close references, volume bars, and market-session status in one focused view.',
+      'Derived from an internal React Native market-companion prototype, combining intraday 15-minute price charts, previous-day close references, volume bars, and market-session status in one focused view.',
     problemStatement:
       'Checking intraday movement on the Nifty 50 often means opening heavy brokerage apps packed with order tickets, margin promos, and distracting alerts.',
     approach:
-      'A calm, read-only market companion derived from our React Native prototype: 15-minute intraday curves, previous-close reference line, volume context, and live market open/closed indicators.',
+      'A calm, read-only market companion built around 15-minute intraday curves, previous-close reference lines, volume context, and live market open/closed indicators.',
     platforms: ['Android / Mobile (React Native Prototype)'],
-    sourceRepo: 'https://github.com/ShanmuganandK/Nifty_Intraday_Tracker',
     privacyPosture: 'Read-only market monitoring companion · Informational scope only',
     privacyFacts: [
       { label: 'Brokerage Credentials', value: 'Never requested' },
@@ -278,8 +273,7 @@ export const LAB_EXPERIMENTS: LabExperiment[] = [
   {
     id: 'mindcraft-games',
     name: 'Mindcraft Games',
-    repoName: 'ShanmuganandK/mindcraft-games',
-    repoUrl: 'https://github.com/ShanmuganandK/mindcraft-games',
+    stage: 'Internal R&D Exploration',
     stack: 'React Native · Expo · TypeScript',
     summary:
       'Multi-game casual platform exploring modular mini-game architecture and consistent mobile interaction patterns.',
@@ -287,8 +281,7 @@ export const LAB_EXPERIMENTS: LabExperiment[] = [
   {
     id: 'prime-number-ai',
     name: 'Prime Number AI: The Dimensions Project',
-    repoName: 'ShanmuganandK/Primenumber_nueral_network',
-    repoUrl: 'https://github.com/ShanmuganandK/Primenumber_nueral_network',
+    stage: 'Internal R&D Exploration',
     stack: 'Python · Feature Engineering · Neural Networks',
     summary:
       'Experimental ML research modeling integers as multi-dimensional arithmetic entities (primorial endings, parity densities, digit-sum ratios) to study structural prime footprints.',

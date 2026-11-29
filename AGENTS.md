@@ -24,7 +24,7 @@ Engineering, design, and workflow guidelines for AI coding agents and contributo
    - Zero third-party analytics, tracking pixels, ad SDKs, or off-origin marketing scripts on `stringus.com`.
 3. **Single Source of Truth:**
    - Product catalog, statuses, GitHub origin metadata, and required disclosures (e.g., PCI-aware on-device architecture for Manage Cards / Personal Vault; interface-only disclaimer for Stream Interface) live in `src/data/products.ts`.
-   - Organization identity, founder metadata, social links, contact channels, and navigation routes live in `src/data/site.ts`.
+   - Organization identity, location (`Dubai, UAE`), digital contact channels, and navigation routes live in `src/data/site.ts` (keep organization-only — zero personal identity, social handles, or street addresses unless explicitly approved).
    - Pages and UI components must derive from these data modules rather than duplicating product copy or status flags.
 4. **Honest Product Claims & Required Disclosures:**
    - Never fabricate shipped features, store ratings, testimonials, or user counts.

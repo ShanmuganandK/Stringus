@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Info, MessageSquare } from 'lucide-react';
+import { ArrowRight, Info, MessageSquare } from 'lucide-react';
 import { PRODUCTS, type ProductStatus } from '@/data/products';
 
 const BENCH_ITEMS = PRODUCTS.filter((p) => !p.isCurrentFocus);
@@ -104,35 +104,21 @@ export default function StudioBenchExplorer() {
           ) : null}
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href={activeItem.route}
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-accent-ink no-underline transition-colors duration-150 hover:bg-accent-hover"
-            >
-              <span>Inspect product dossier</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-            <a
-              href={`/contact?topic=${activeItem.slug}`}
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-surface px-4 py-2 text-sm font-semibold text-ink no-underline transition-colors duration-150 hover:bg-surface-subtle"
-            >
-              <MessageSquare className="h-4 w-4 text-accent" aria-hidden="true" />
-              <span>Give input</span>
-            </a>
-          </div>
-
-          {activeItem.sourceRepo ? (
-            <a
-              href={activeItem.sourceRepo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-ink-muted hover:text-ink"
-            >
-              <span>GitHub prototype</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          ) : null}
+        <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-border pt-5">
+          <a
+            href={activeItem.route}
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-accent-ink no-underline transition-colors duration-150 hover:bg-accent-hover"
+          >
+            <span>Inspect product dossier</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a
+            href={`/contact?topic=${activeItem.slug}`}
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-surface px-4 py-2 text-sm font-semibold text-ink no-underline transition-colors duration-150 hover:bg-surface-subtle"
+          >
+            <MessageSquare className="h-4 w-4 text-accent" aria-hidden="true" />
+            <span>Give input</span>
+          </a>
         </div>
       </div>
     </div>

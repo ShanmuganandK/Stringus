@@ -17,7 +17,7 @@ const TOPIC_MAP: Record<string, string> = {
   vault: 'upcoming',
   'nifty-tracker': 'upcoming',
   'stream-interface': 'upcoming',
-  founder: 'founder',
+  general: 'general',
 };
 
 export default function ConversationStarter() {
@@ -199,8 +199,8 @@ export default function ConversationStarter() {
         <div className="rounded-2xl border border-border bg-surface-elevated p-6 sm:p-8">
           <h2 className="font-display text-xl font-bold text-ink">Send a note directly</h2>
           <p className="mt-1.5 text-sm text-ink-muted">
-            Every message goes straight to founder Shanmuganand Kanniappan — no third-party CRM or
-            tracking scripts.
+            Every message reaches the Stringus team directly — no third-party CRM or tracking
+            scripts.
           </p>
 
           {submitState === 'submitted' ? (

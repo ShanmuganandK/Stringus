@@ -3,12 +3,6 @@ export interface NavLink {
   href: string;
 }
 
-export interface SocialLink {
-  platform: string;
-  handle: string;
-  url: string;
-}
-
 export interface ConversationTopic {
   id: string;
   label: string;
@@ -21,10 +15,10 @@ export const SITE = {
   domain: 'https://stringus.com',
   location: 'Dubai, UAE',
   tagline:
-    'Independent B2C consumer technology studio building thoughtful, privacy-respecting apps for real everyday problems.',
+    'Independent IT and B2C consumer software organization building thoughtful, privacy-respecting apps for real everyday problems.',
   activeFocusSummary:
     'Tinku Math is our sole active shipping focus today. Upcoming and exploratory tools stay openly documented on our studio bench until they earn full craft.',
-  operatorLine: 'Operated by Stringus, based in the UAE.',
+  operatorLine: 'Stringus · Dubai, UAE',
   contacts: {
     primary: 'hello@stringus.com',
     tinku: 'tinku@stringus.com',
@@ -33,43 +27,19 @@ export const SITE = {
     { label: 'Products', href: '/products' },
     { label: 'Tinku Math', href: '/products/tinku' },
     { label: 'About', href: '/about' },
-    { label: 'Founder', href: '/founder' },
     { label: 'Contact', href: '/contact' },
   ] satisfies NavLink[],
   secondaryNav: [
     { label: 'Privacy Commitment', href: '/privacy' },
     { label: 'Tinku Math Policy', href: 'https://tinku.stringus.com/privacy.html' },
   ] satisfies NavLink[],
-  founder: {
-    name: 'Shanmuganand Kanniappan',
-    role: 'Founder & Software Architect',
-    origin: 'Chennai, India',
-    location: 'Dubai, UAE',
-    quote: 'Our Contribution to the Society should be significant!',
-    bio: 'A software architect by trade and short-film storyteller at heart, Shanmuganand founded Stringus to craft calm, honest consumer apps that solve tangible everyday needs without surrendering user trust.',
-    focus: ['B2C Consumer Apps', 'Software Architecture', 'Generative AI', 'Short Filmmaking'],
-    socials: [
-      {
-        platform: 'GitHub',
-        handle: 'ShanmuganandK',
-        url: 'https://github.com/ShanmuganandK',
-      },
-      {
-        platform: 'LinkedIn',
-        handle: 'shanmuganand-profile',
-        url: 'https://www.linkedin.com/in/shanmuganand-profile/',
-      },
-      {
-        platform: 'X',
-        handle: '@TinkuShanmu',
-        url: 'https://x.com/TinkuShanmu',
-      },
-      {
-        platform: 'Instagram',
-        handle: '@tinku.shanmu',
-        url: 'https://www.instagram.com/tinku.shanmu/',
-      },
-    ] satisfies SocialLink[],
+  ethos: {
+    headline: 'An independent IT organization built for calm, trustworthy software',
+    description:
+      'Operating from Dubai, UAE, Stringus focuses on B2C consumer software designed around clear utility, device-local privacy, and respectful user experience — without surveillance business models.',
+    principle:
+      'Build software that solves real everyday problems and respects the person holding the screen.',
+    statusNote: 'Independent IT and consumer software organization based in Dubai, UAE.',
   },
   topics: [
     {
@@ -97,9 +67,10 @@ export const SITE = {
       recommendedMailbox: 'hello',
     },
     {
-      id: 'founder',
-      label: 'Say hello to Shan',
-      prompt: 'Hi Shan, I wanted to connect regarding Stringus and your work.',
+      id: 'general',
+      label: 'General & partnership inquiries',
+      prompt:
+        'I would like to connect with the Stringus team regarding a general or partnership inquiry.',
       recommendedMailbox: 'hello',
     },
   ] satisfies ConversationTopic[],

@@ -27,12 +27,6 @@ const organizationSchema = {
   url: SITE.domain,
   description: SITE.tagline,
   email: SITE.contacts.primary,
-  founder: {
-    '@type': 'Person',
-    name: SITE.founder.name,
-    url: `${SITE.domain}/founder`,
-  },
-  sameAs: SITE.founder.socials.map((s) => s.url),
 };
 
 const schemas = Array.isArray(jsonLd)
@@ -57,11 +51,11 @@ const schemas = Array.isArray(jsonLd)
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={`${SITE.domain}/images/tinku/play-store-icon-512.png`} />
+    <meta property="og:image" content={`${SITE.domain}/images/stringus-og.jpg`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={`${SITE.domain}/images/tinku/play-store-icon-512.png`} />
+    <meta name="twitter:image" content={`${SITE.domain}/images/stringus-og.jpg`} />
     <script is:inline>
       (() => {
         try {

@@ -201,17 +201,12 @@ export default function ProductsDirectory() {
                       <span>Open full page</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </a>
-                    {product.sourceRepo ? (
-                      <a
-                        href={product.sourceRepo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center gap-1 text-xs font-medium text-ink-muted hover:text-ink"
-                      >
-                        <span>GitHub repo</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
-                    ) : null}
+                    <a
+                      href={`/contact?topic=${product.slug}`}
+                      className="inline-flex min-h-11 items-center text-xs font-medium text-ink-muted hover:text-ink"
+                    >
+                      Ask a question
+                    </a>
                   </div>
                 </div>
               </div>

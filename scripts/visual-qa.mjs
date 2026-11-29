@@ -1,5 +1,5 @@
 import { createServer } from 'node:http';
-import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import { chromium } from 'playwright';
 
@@ -31,7 +31,6 @@ const ALL_ROUTES = [
   '/products/nifty-tracker',
   '/products/stream-interface',
   '/about',
-  '/founder',
   '/privacy',
   '/contact',
 ];
@@ -46,10 +45,46 @@ const SCREENSHOT_MATRIX = [
   { route: '/products/tinku', name: 'tinku-desktop-light', viewport: { width: 1440, height: 900 }, dark: false, reducedMotion: 'no-preference' },
   { route: '/products/tinku', name: 'tinku-mobile-light', viewport: { width: 375, height: 812 }, dark: false, reducedMotion: 'no-preference' },
   { route: '/products/vault', name: 'vault-desktop-light', viewport: { width: 1440, height: 900 }, dark: false, reducedMotion: 'no-preference' },
-  { route: '/founder', name: 'founder-desktop-light', viewport: { width: 1440, height: 900 }, dark: false, reducedMotion: 'no-preference' },
+  { route: '/about', name: 'about-desktop-light', viewport: { width: 1440, height: 900 }, dark: false, reducedMotion: 'no-preference' },
   { route: '/contact', name: 'contact-desktop-light', viewport: { width: 1440, height: 900 }, dark: false, reducedMotion: 'no-preference' },
   { route: '/contact', name: 'contact-mobile-light', viewport: { width: 375, height: 812 }, dark: false, reducedMotion: 'no-preference' },
 ];
+
+const PERSONAL_IDENTITY_PATTERNS = [
+  /shanmuganand/i,
+  /tinkushanmu/i,
+  /shanmuganand-profile/i,
+  /chennai/i,
+  /filmmak/i,
+  /\/founder/i,
+  /github\.com\/shan/i,
+  /linkedin\.com/i,
+  /instagram\.com/i,
+];
+
+function collectHtmlFiles(dir) {
+  const results = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...collectHtmlFiles(full));
+    } else if (entry.isFile() && entry.name.endsWith('.html')) {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
+function checkNoPersonalIdentityLeaks(failures) {
+  for (const file of collectHtmlFiles(DIST_DIR)) {
+    const content = readFileSync(file, 'utf8');
+    for (const pattern of PERSONAL_IDENTITY_PATTERNS) {
+      if (pattern.test(content)) {
+        failures.push(`Personal identity pattern ${pattern} leaked in built file ${file}`);
+      }
+    }
+  }
+}
 
 function startStaticServer() {
   return new Promise((resolve, reject) => {
@@ -120,7 +155,6 @@ async function auditRoute(browser, baseUrl, options, failures) {
     });
   }
 
-  // Trigger lazy islands and images along scroll path, then snap cleanly back to y=0.
   await page.evaluate(async () => {
     window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' });
     await new Promise((r) => setTimeout(r, 150));
@@ -182,9 +216,14 @@ async function runInteractionChecks(browser, baseUrl, failures) {
 
   await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
 
-  // 1. Play TinkuLiveSpecimen question (Q1: 7 + 5 = 12)
-  await page.getByRole('button', { name: '12', exact: true }).click();
-  await page.getByText(/Spot on/i).waitFor({ timeout: 3000 });
+  // 1. Scroll to TinkuLiveSpecimen and answer Q1 (7 + 5 = 12)
+  const answerBtn = page.getByRole('button', { name: '12', exact: true });
+  await answerBtn.scrollIntoViewIfNeeded();
+  await page.waitForFunction(
+    () => !document.querySelector('astro-island[component-url*="TinkuLiveSpecimen"]')?.hasAttribute('ssr'),
+  );
+  await answerBtn.click();
+  await page.getByText(/Spot on/i).waitFor({ timeout: 4000 });
 
   // 2. Toggle ThemeToggle
   const initialTheme = await page.evaluate(() =>
@@ -201,8 +240,11 @@ async function runInteractionChecks(browser, baseUrl, failures) {
   // 3. Switch StudioBenchExplorer tab
   const vaultTab = page.getByRole('tab', { name: /Manage Cards \/ Personal Vault/i });
   await vaultTab.scrollIntoViewIfNeeded();
+  await page.waitForFunction(
+    () => !document.querySelector('astro-island[component-url*="StudioBenchExplorer"]')?.hasAttribute('ssr'),
+  );
   await vaultTab.click();
-  await page.getByText(/PCI DSS boundaries/i).waitFor({ timeout: 3000 });
+  await page.getByText(/PCI DSS boundaries/i).waitFor({ timeout: 4000 });
 
   await context.close();
 
@@ -227,6 +269,8 @@ async function run() {
   const baseUrl = `http://127.0.0.1:${port}`;
   let browser;
   const failures = [];
+
+  checkNoPersonalIdentityLeaks(failures);
 
   try {
     browser = await chromium.launch({ headless: true });
@@ -266,7 +310,7 @@ async function run() {
     process.exit(1);
   }
 
-  console.log(`Visual QA passed across all ${ALL_ROUTES.length} routes and interaction checks.`);
+  console.log(`Visual QA passed across all ${ALL_ROUTES.length} routes and zero-leak checks.`);
 }
 
 run().catch((err) => {
