@@ -70,13 +70,12 @@ Single source of truth lives in `src/data/products.ts`.
 
 - **Phase 0 — Antigravity Skills Upgrade (Complete):** Installed global UI/UX & engineering skills (`ui-ux-pro-max`, `impeccable`, `frontend-design`, `web-design-guidelines`, `react-best-practices`, `visual-qa`) in `~/.gemini/config/skills/`.
 - **Phase 1 — Local Git & Astro Foundation (Complete):** Initialized local `main` branch (no GitHub remote yet), documented `PLAN.md` & `AGENTS.md`, scaffolded Astro 5 + React + Tailwind v4 + TypeScript with lint/hex/typecheck/Playwright QA guards.
-- **Phase 2 — Design System & Brand Identity (Next):** Use `ui-ux-pro-max` and `impeccable` to finalize palette tokens, typography hierarchy, custom Stringus brand mark, and Living String visual language.
-- **Phase 3 — Extensive Multi-Page Build:** Implement all product pages, interactive components, dark/light theme support, SEO/JSON-LD, and Netlify Forms contact flow.
-- **Phase 4 — Audit, Visual QA & Cutover:** Run `impeccable` critique/audit, `web-design-guidelines` review, multi-viewport Playwright QA, user review, then create & push to GitHub `origin` and configure Netlify `stringus.com` cutover.
+- **Phase 2 & 3 — Design System & Multi-Page Build (In Progress):** Adopted `Precision Mineral & Signal Cobalt Workshop` visual system (`DESIGN.md`), confirmed primary org mailbox `hello@stringus.com` alongside `tinku@stringus.com`, confirmed **Tinku Math** as sole active shipping focus, and building interactive workbench + 11 static pages.
+- **Phase 4 — Audit, Visual QA & Cutover (Next):** Run `impeccable` critique/audit, `web-design-guidelines` review, multi-viewport Playwright QA, user review, then create & push to GitHub `origin` and configure Netlify `stringus.com` cutover.
 
 ---
 
-## 5. Open Clarifications Before Phase 2
+## 5. Confirmed Decisions
 
-1. Confirm whether *"existing ongoing app of Pockets"* from earlier voice input meant *"ongoing app of focus"* (**Tinku Math**) or a separate **Pockets** product to include in `src/data/products.ts`.
-2. Confirm preferred organization contact email (`hello@stringus.com` vs `tinku@stringus.com`) and whether `/founder` (with `/shan` 301 redirect) fits your personal profile route.
+1. **Active Product Focus:** Confirmed — **Tinku Math** is Stringus's sole active focus today; upcoming (`Stringus Notes`) and exploratory initiatives (`Manage Cards / Personal Vault`, `Nifty 50 Intraday Tracker`, `Stream Interface`) remain clearly labeled on `/products` and `/about`.
+2. **Organization Mailboxes:** Confirmed — `hello@stringus.com` serves as the organization mailbox alongside `tinku@stringus.com` for Tinku Math app/Play Store support, with `/founder` (plus `/shan` 301 redirect) preserving Shanmuganand Kanniappan's profile.

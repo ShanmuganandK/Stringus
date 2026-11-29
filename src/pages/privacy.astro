@@ -1,0 +1,77 @@
+---
+import { ArrowUpRight, ShieldCheck } from 'lucide-react';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/data/site';
+---
+
+<BaseLayout
+  title={`Privacy Commitment — ${SITE.name}`}
+  description="How stringus.com respects visitor privacy without trackers, ads, or external font CDNs — plus links to Tinku Math's Play-verified privacy policy."
+>
+  <section class="mx-auto max-w-4xl px-5 pt-12 pb-16 sm:px-8 sm:pt-16">
+    <div class="flex items-center gap-3">
+      <ShieldCheck className="h-7 w-7 text-status-live" aria-hidden="true" />
+      <h1 class="font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
+        Privacy Commitment
+      </h1>
+    </div>
+
+    <p class="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">
+      Stringus builds consumer software without surveillance business models. That standard applies
+      directly to this organization website as well as our flagship app, Tinku Math.
+    </p>
+
+    <div class="mt-10 divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface-elevated">
+      <section class="p-6 sm:p-8">
+        <h2 class="font-display text-xl font-bold text-ink">1. What stringus.com does not run</h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-ink-muted sm:text-base">
+          This site runs zero third-party analytics scripts, zero advertising pixels, zero
+          behavioral cookies, and zero external font CDNs. Typography is self-hosted directly from
+          our own bundle.
+        </p>
+      </section>
+
+      <section class="p-6 sm:p-8">
+        <h2 class="font-display text-xl font-bold text-ink">2. Local theme preference</h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-ink-muted sm:text-base">
+          If you toggle between light and dark themes, your browser saves that choice locally under
+          <code translate="no" class="rounded bg-surface-subtle px-1.5 py-0.5 text-xs font-semibold text-ink">
+            stringus-theme
+          </code>
+          in <code translate="no" class="rounded bg-surface-subtle px-1.5 py-0.5 text-xs font-semibold text-ink">localStorage</code>. It never leaves your device.
+        </p>
+      </section>
+
+      <section class="p-6 sm:p-8">
+        <h2 class="font-display text-xl font-bold text-ink">3. Hosting &amp; contact submissions</h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-ink-muted sm:text-base">
+          Static pages are served over HTTPS via Netlify, which maintains standard infrastructure
+          access logs. When you explicitly submit the <a href="/contact" class="font-semibold text-accent hover:text-accent-hover">contact form</a>{' '}
+          or email{' '}
+          <a href={`mailto:${SITE.contacts.primary}`} class="font-semibold text-accent hover:text-accent-hover">
+            {SITE.contacts.primary}
+          </a>
+          , we receive the name, email, and message you send solely to reply to you.
+        </p>
+      </section>
+
+      <section class="p-6 sm:p-8">
+        <h2 class="font-display text-xl font-bold text-ink">4. Tinku Math app privacy policy</h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-ink-muted sm:text-base">
+          Tinku Math keeps all child learning progress strictly on-device with zero accounts and
+          zero Android OS permissions. Its Play-verified privacy policy is published directly on the
+          app origin:
+        </p>
+        <a
+          href="https://tinku.stringus.com/privacy.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-accent-ink no-underline transition-colors duration-150 hover:bg-accent-hover"
+        >
+          <span>Open tinku.stringus.com/privacy.html</span>
+          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+        </a>
+      </section>
+    </div>
+  </section>
+</BaseLayout>

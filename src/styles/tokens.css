@@ -1,36 +1,74 @@
-/* Semantic Design Tokens — Warm Editorial Studio Baseline (refined in Phase 2) */
+/* Semantic Design Tokens — Precision Mineral & Signal Cobalt Workshop */
 :root {
-  --color-surface: #fbf9f5;
-  --color-surface-elevated: #ffffff;
-  --color-surface-subtle: #f3efe6;
-  --color-ink: #171614;
-  --color-ink-muted: #5c5850;
-  --color-border: #e3ddd1;
-  --color-accent: #1d4ed8;
-  --color-accent-ink: #ffffff;
-  --color-accent-soft: #e8effc;
-  --color-status-live: #166534;
-  --color-status-live-bg: #dcfce7;
-  --color-status-upcoming: #92400e;
-  --color-status-upcoming-bg: #fef3c7;
-  --color-status-lab: #4338ca;
-  --color-status-lab-bg: #e0e7ff;
+  --color-surface: #F5F6F8;
+  --color-surface-elevated: #FFFFFF;
+  --color-surface-subtle: #EAEDF2;
+  --color-surface-ink: #121624;
+  --color-surface-ink-elevated: #1A2034;
+  --color-surface-ink-border: #2C3554;
+  --color-surface-ink-text: #F2F4F9;
+  --color-surface-ink-muted: #B6C0D6;
+  --color-surface-ink-live: #5CE1A8;
+
+  --color-ink: #111420;
+  --color-ink-muted: #4A5268;
+  --color-border: #D6DCE6;
+  --color-border-strong: #B5C0D1;
+
+  --color-accent: #1F3BB3;
+  --color-accent-hover: #172D8E;
+  --color-accent-ink: #FFFFFF;
+  --color-accent-soft: #E4EAFF;
+
+  --color-brass: #9A5D04;
+  --color-brass-soft: #FDF3DF;
+
+  --color-status-live: #0F6A44;
+  --color-status-live-bg: #DCF5EA;
+  --color-status-upcoming: #9A5D04;
+  --color-status-upcoming-bg: #FDF3DF;
+  --color-status-lab: #4A3F9E;
+  --color-status-lab-bg: #ECEAFF;
+
+  --color-tinku-sky: #EEF6FF;
+  --color-tinku-indigo: #4338CA;
+  --color-encourage-bg: #FFF3ED;
+  --color-encourage-ink: #9A3412;
 }
 
 [data-theme="dark"] {
-  --color-surface: #111110;
-  --color-surface-elevated: #1a1917;
-  --color-surface-subtle: #23211e;
-  --color-ink: #f4f1ea;
-  --color-ink-muted: #aba498;
-  --color-border: #2e2b26;
-  --color-accent: #60a5fa;
-  --color-accent-ink: #0b1220;
-  --color-accent-soft: #172554;
-  --color-status-live: #86efac;
-  --color-status-live-bg: #14532d;
-  --color-status-upcoming: #fcd34d;
-  --color-status-upcoming-bg: #451a03;
-  --color-status-lab: #a5b4fc;
-  --color-status-lab-bg: #1e1b4b;
+  --color-surface: #0E111B;
+  --color-surface-elevated: #161B2A;
+  --color-surface-subtle: #1E2538;
+  --color-surface-ink: #090B12;
+  --color-surface-ink-elevated: #131828;
+  --color-surface-ink-border: #283148;
+  --color-surface-ink-text: #F2F4F9;
+  --color-surface-ink-muted: #A3AEC5;
+  --color-surface-ink-live: #5CE1A8;
+
+  --color-ink: #F2F4F9;
+  --color-ink-muted: #A3AEC5;
+  --color-border: #283148;
+  --color-border-strong: #3B4869;
+
+  --color-accent: #7A9BFF;
+  --color-accent-hover: #9AB3FF;
+  --color-accent-ink: #0A1024;
+  --color-accent-soft: #1B2852;
+
+  --color-brass: #F4BC54;
+  --color-brass-soft: #33250B;
+
+  --color-status-live: #5CE1A8;
+  --color-status-live-bg: #0F3526;
+  --color-status-upcoming: #F4BC54;
+  --color-status-upcoming-bg: #33250B;
+  --color-status-lab: #B4A9FF;
+  --color-status-lab-bg: #241F4A;
+
+  --color-tinku-sky: #15203A;
+  --color-tinku-indigo: #818CF8;
+  --color-encourage-bg: #361C12;
+  --color-encourage-ink: #FDBA74;
 }

@@ -9,23 +9,36 @@ export interface SocialLink {
   url: string;
 }
 
+export interface ConversationTopic {
+  id: string;
+  label: string;
+  prompt: string;
+  recommendedMailbox: 'hello' | 'tinku';
+}
+
 export const SITE = {
   name: 'Stringus',
   domain: 'https://stringus.com',
   location: 'Dubai, UAE',
-  tagline: 'Independent B2C consumer technology studio building thoughtful, privacy-respecting apps for real everyday problems.',
+  tagline:
+    'Independent B2C consumer technology studio building thoughtful, privacy-respecting apps for real everyday problems.',
+  activeFocusSummary:
+    'Tinku Math is our sole active shipping focus today. Upcoming and exploratory tools stay openly documented on our studio bench until they earn full craft.',
   operatorLine: 'Operated by Stringus, based in the UAE.',
   contacts: {
+    primary: 'hello@stringus.com',
     tinku: 'tinku@stringus.com',
-    general: 'hello@stringus.com',
   },
   nav: [
-    { label: 'Home', href: '/' },
     { label: 'Products', href: '/products' },
+    { label: 'Tinku Math', href: '/products/tinku' },
     { label: 'About', href: '/about' },
     { label: 'Founder', href: '/founder' },
-    { label: 'Privacy', href: '/privacy' },
     { label: 'Contact', href: '/contact' },
+  ] satisfies NavLink[],
+  secondaryNav: [
+    { label: 'Privacy Commitment', href: '/privacy' },
+    { label: 'Tinku Math Policy', href: 'https://tinku.stringus.com/privacy.html' },
   ] satisfies NavLink[],
   founder: {
     name: 'Shanmuganand Kanniappan',
@@ -33,6 +46,7 @@ export const SITE = {
     origin: 'Chennai, India',
     location: 'Dubai, UAE',
     quote: 'Our Contribution to the Society should be significant!',
+    bio: 'A software architect by trade and short-film storyteller at heart, Shanmuganand founded Stringus to craft calm, honest consumer apps that solve tangible everyday needs without surrendering user trust.',
     focus: ['B2C Consumer Apps', 'Software Architecture', 'Generative AI', 'Short Filmmaking'],
     socials: [
       {
@@ -57,4 +71,36 @@ export const SITE = {
       },
     ] satisfies SocialLink[],
   },
+  topics: [
+    {
+      id: 'tinku',
+      label: 'Question about Tinku Math',
+      prompt: 'I would like to ask about Tinku Math (curriculum, parent mode, or feedback).',
+      recommendedMailbox: 'tinku',
+    },
+    {
+      id: 'android-beta',
+      label: 'Android beta & testing',
+      prompt: 'I would like to join or share feedback on the Tinku Math Android closed test.',
+      recommendedMailbox: 'tinku',
+    },
+    {
+      id: 'suggest-problem',
+      label: 'Suggest an everyday problem',
+      prompt: 'Here is a real everyday problem I think Stringus should explore next:',
+      recommendedMailbox: 'hello',
+    },
+    {
+      id: 'upcoming',
+      label: 'Ask about studio bench apps',
+      prompt: 'I have a question or input on one of the upcoming Stringus bench initiatives:',
+      recommendedMailbox: 'hello',
+    },
+    {
+      id: 'founder',
+      label: 'Say hello to Shan',
+      prompt: 'Hi Shan, I wanted to connect regarding Stringus and your work.',
+      recommendedMailbox: 'hello',
+    },
+  ] satisfies ConversationTopic[],
 } as const;

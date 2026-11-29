@@ -1,0 +1,124 @@
+---
+import { Menu, X } from 'lucide-react';
+import StringusMark from '@/components/StringusMark.astro';
+import ThemeToggle from '@/components/islands/ThemeToggle';
+import { SITE } from '@/data/site';
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+
+function isActiveNav(href: string): boolean {
+  if (href === '/products/tinku') {
+    return currentPath === '/products/tinku';
+  }
+  if (href === '/products') {
+    return currentPath === '/products' || (currentPath.startsWith('/products/') && currentPath !== '/products/tinku');
+  }
+  return currentPath === href;
+}
+---
+
+<header class="sticky top-0 z-40 border-b border-border bg-surface">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+    <a
+      href="/"
+      class="inline-flex min-h-11 items-center gap-3 rounded-lg pr-2 text-ink no-underline transition-colors duration-150 hover:text-accent"
+    >
+      <StringusMark class="h-8 w-8 shrink-0" />
+      <span translate="no" class="font-display text-xl font-bold tracking-tight">
+        {SITE.name}
+      </span>
+    </a>
+
+    <nav aria-label="Primary navigation" class="hidden items-center gap-1 md:flex">
+      {SITE.nav.map((item) => {
+        const active = isActiveNav(item.href);
+        return (
+          <a
+            href={item.href}
+            aria-current={active ? 'page' : undefined}
+            class:list={[
+              'inline-flex min-h-11 items-center rounded-lg px-3.5 text-sm font-medium transition-colors duration-150',
+              active
+                ? 'bg-accent-soft text-accent underline decoration-2 underline-offset-4'
+                : 'text-ink-muted hover:bg-surface-subtle hover:text-ink',
+            ]}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <ThemeToggle client:load />
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Open navigation menu"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-surface-elevated text-ink transition-colors duration-150 hover:bg-surface-subtle md:hidden"
+      >
+        <Menu id="mobile-menu-open-icon" className="h-5 w-5" aria-hidden="true" />
+        <X id="mobile-menu-close-icon" className="hidden h-5 w-5" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-nav-drawer"
+    hidden
+    class="border-t border-border bg-surface-elevated px-5 py-4 md:hidden"
+  >
+    <nav aria-label="Mobile navigation" class="flex flex-col gap-1">
+      {SITE.nav.map((item) => {
+        const active = isActiveNav(item.href);
+        return (
+          <a
+            href={item.href}
+            aria-current={active ? 'page' : undefined}
+            class:list={[
+              'flex min-h-11 items-center justify-between rounded-lg px-3.5 py-2.5 text-base font-medium transition-colors duration-150',
+              active
+                ? 'bg-accent-soft text-accent'
+                : 'text-ink hover:bg-surface-subtle',
+            ]}
+          >
+            <span>{item.label}</span>
+          </a>
+        );
+      })}
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const toggleBtn = document.getElementById('mobile-menu-toggle');
+    const drawer = document.getElementById('mobile-nav-drawer');
+    const openIcon = document.getElementById('mobile-menu-open-icon');
+    const closeIcon = document.getElementById('mobile-menu-close-icon');
+    if (!toggleBtn || !drawer || !openIcon || !closeIcon) return;
+
+    function setOpen(open) {
+      toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggleBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      drawer.hidden = !open;
+      openIcon.classList.toggle('hidden', open);
+      closeIcon.classList.toggle('hidden', !open);
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+      setOpen(!isOpen);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggleBtn.focus();
+      }
+    });
+  })();
+</script>

@@ -9,7 +9,7 @@ Engineering, design, and workflow guidelines for AI coding agents and contributo
 - **Framework:** Astro 5 (`output: 'static'`) + React Islands (`@astrojs/react`)
 - **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`) + semantic CSS custom properties (`src/styles/tokens.css`)
 - **Language:** TypeScript (strict Astro tsconfig)
-- **Icons & Typography:** `lucide-react`, self-hosted `@fontsource-variable/*` fonts (`Inter`, `Space Grotesk`)
+- **Icons & Typography:** `lucide-react`, self-hosted `@fontsource-variable/*` fonts (`Bricolage Grotesque`, `Plus Jakarta Sans`)
 - **Hosting:** Netlify (`netlify.toml`, Node 22)
 
 ---

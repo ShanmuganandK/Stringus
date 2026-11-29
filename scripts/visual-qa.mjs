@@ -22,6 +22,35 @@ const MIME_TYPES = {
   '.txt': 'text/plain; charset=utf-8',
 };
 
+const ALL_ROUTES = [
+  '/',
+  '/products',
+  '/products/tinku',
+  '/products/notes',
+  '/products/vault',
+  '/products/nifty-tracker',
+  '/products/stream-interface',
+  '/about',
+  '/founder',
+  '/privacy',
+  '/contact',
+];
+
+const SCREENSHOT_MATRIX = [
+  { route: '/', name: 'home-desktop-light', viewport: { width: 1440, height: 900 }, dark: false, reducedMotion: 'no-preference' },
+  { route: '/', name: 'home-desktop-dark', viewport: { width: 1440, height: 900 }, dark: true, reducedMotion: 'no-preference' },
+  { route: '/', name: 'home-tablet-light', viewport: { width: 768, height: 1024 }, dark: false, reducedMotion: 'no-preference' },
+  { route: '/', name: 'home-mobile-light', viewport: { width: 375, height: 812 }, dark: false, reducedMotion: 'reduce' },
+  { route: '/products', name: 'products-desktop-light', viewport: { width: 1440, height: 900 }, dark: false, reducedMotion: 'no-preference' },
+  { route: '/products', name: 'products-mobile-light', viewport: { width: 375, height: 812 }, dark: false, reducedMotion: 'no-preference' },
+  { route: '/products/tinku', name: 'tinku-desktop-light', viewport: { width: 1440, height: 900 }, dark: false, reducedMotion: 'no-preference' },
+  { route: '/products/tinku', name: 'tinku-mobile-light', viewport: { width: 375, height: 812 }, dark: false, reducedMotion: 'no-preference' },
+  { route: '/products/vault', name: 'vault-desktop-light', viewport: { width: 1440, height: 900 }, dark: false, reducedMotion: 'no-preference' },
+  { route: '/founder', name: 'founder-desktop-light', viewport: { width: 1440, height: 900 }, dark: false, reducedMotion: 'no-preference' },
+  { route: '/contact', name: 'contact-desktop-light', viewport: { width: 1440, height: 900 }, dark: false, reducedMotion: 'no-preference' },
+  { route: '/contact', name: 'contact-mobile-light', viewport: { width: 375, height: 812 }, dark: false, reducedMotion: 'no-preference' },
+];
+
 function startStaticServer() {
   return new Promise((resolve, reject) => {
     const server = createServer((req, res) => {
@@ -36,6 +65,12 @@ function startStaticServer() {
       }
 
       if (!existsSync(target) || !statSync(target).isFile()) {
+        const notFoundPage = join(DIST_DIR, '404.html');
+        if (existsSync(notFoundPage)) {
+          res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+          res.end(readFileSync(notFoundPage));
+          return;
+        }
         res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
         res.end('Not Found');
         return;
@@ -60,6 +95,127 @@ function startStaticServer() {
   });
 }
 
+async function auditRoute(browser, baseUrl, options, failures) {
+  const { route, name, viewport, dark, reducedMotion, screenshot } = options;
+  const context = await browser.newContext({ viewport, reducedMotion });
+  const page = await context.newPage();
+  const consoleErrors = [];
+  const pageErrors = [];
+
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') consoleErrors.push(msg.text());
+  });
+  page.on('pageerror', (err) => {
+    pageErrors.push(err.message);
+  });
+
+  const response = await page.goto(`${baseUrl}${route}`, { waitUntil: 'networkidle' });
+  if (!response || response.status() >= 400) {
+    failures.push(`${name} (${route}): HTTP ${response ? response.status() : 'no response'}`);
+  }
+
+  if (dark) {
+    await page.evaluate(() => {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    });
+  }
+
+  // Trigger lazy islands and images along scroll path, then snap cleanly back to y=0.
+  await page.evaluate(async () => {
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' });
+    await new Promise((r) => setTimeout(r, 150));
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    await new Promise((r) => setTimeout(r, 50));
+    await document.fonts.ready;
+  });
+
+  const metrics = await page.evaluate(() => {
+    const overflow = document.documentElement.scrollWidth > window.innerWidth;
+    const brokenImages = Array.from(document.querySelectorAll('img')).filter(
+      (img) => !img.complete || img.naturalWidth === 0,
+    ).length;
+    return {
+      overflow,
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+      brokenImages,
+      title: document.title,
+    };
+  });
+
+  if (screenshot) {
+    await page.screenshot({ path: join(ARTIFACTS_DIR, `${name}.png`), fullPage: true });
+  }
+
+  await context.close();
+
+  if (consoleErrors.length > 0) {
+    failures.push(`${name}: console errors -> ${consoleErrors.join('; ')}`);
+  }
+  if (pageErrors.length > 0) {
+    failures.push(`${name}: page errors -> ${pageErrors.join('; ')}`);
+  }
+  if (metrics.brokenImages > 0) {
+    failures.push(`${name}: ${metrics.brokenImages} broken <img> elements`);
+  }
+  if (metrics.overflow) {
+    failures.push(`${name}: horizontal overflow (${metrics.scrollWidth}px > ${metrics.innerWidth}px)`);
+  }
+
+  console.log(
+    `QA [${name}] route=${route} overflow=${metrics.overflow} brokenImages=${metrics.brokenImages}`,
+  );
+}
+
+async function runInteractionChecks(browser, baseUrl, failures) {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await context.newPage();
+  const consoleErrors = [];
+  const pageErrors = [];
+
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') consoleErrors.push(msg.text());
+  });
+  page.on('pageerror', (err) => {
+    pageErrors.push(err.message);
+  });
+
+  await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
+
+  // 1. Play TinkuLiveSpecimen question (Q1: 7 + 5 = 12)
+  await page.getByRole('button', { name: '12', exact: true }).click();
+  await page.getByText(/Spot on/i).waitFor({ timeout: 3000 });
+
+  // 2. Toggle ThemeToggle
+  const initialTheme = await page.evaluate(() =>
+    document.documentElement.getAttribute('data-theme'),
+  );
+  await page.getByRole('button', { name: /Switch to dark theme|Toggle color theme/i }).click();
+  const toggledTheme = await page.evaluate(() =>
+    document.documentElement.getAttribute('data-theme'),
+  );
+  if (toggledTheme === initialTheme) {
+    failures.push('Interaction: ThemeToggle did not change data-theme attribute');
+  }
+
+  // 3. Switch StudioBenchExplorer tab
+  const vaultTab = page.getByRole('tab', { name: /Manage Cards \/ Personal Vault/i });
+  await vaultTab.scrollIntoViewIfNeeded();
+  await vaultTab.click();
+  await page.getByText(/PCI DSS boundaries/i).waitFor({ timeout: 3000 });
+
+  await context.close();
+
+  if (consoleErrors.length > 0) {
+    failures.push(`Interaction check: console errors -> ${consoleErrors.join('; ')}`);
+  }
+  if (pageErrors.length > 0) {
+    failures.push(`Interaction check: page errors -> ${pageErrors.join('; ')}`);
+  }
+
+  console.log('QA [interactions] TinkuLiveSpecimen + ThemeToggle + StudioBenchExplorer verified.');
+}
+
 async function run() {
   if (!existsSync(join(DIST_DIR, 'index.html'))) {
     console.error('dist/index.html missing. Run `npm run build` before `npm run qa:visual`.');
@@ -75,73 +231,30 @@ async function run() {
   try {
     browser = await chromium.launch({ headless: true });
 
-    const checks = [
-      { name: 'desktop-light', viewport: { width: 1440, height: 900 }, dark: false, reducedMotion: 'no-preference' },
-      { name: 'desktop-dark', viewport: { width: 1440, height: 900 }, dark: true, reducedMotion: 'no-preference' },
-      { name: 'mobile-light', viewport: { width: 375, height: 812 }, dark: false, reducedMotion: 'reduce' },
-    ];
+    for (const item of SCREENSHOT_MATRIX) {
+      await auditRoute(browser, baseUrl, { ...item, screenshot: true }, failures);
+    }
 
-    for (const check of checks) {
-      const context = await browser.newContext({
-        viewport: check.viewport,
-        reducedMotion: check.reducedMotion,
-      });
-      const page = await context.newPage();
-      const consoleErrors = [];
-      const pageErrors = [];
-
-      page.on('console', (msg) => {
-        if (msg.type() === 'error') consoleErrors.push(msg.text());
-      });
-      page.on('pageerror', (err) => {
-        pageErrors.push(err.message);
-      });
-
-      await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
-      if (check.dark) {
-        await page.evaluate(() => {
-          document.documentElement.setAttribute('data-theme', 'dark');
-        });
-      }
-      await page.evaluate(() => document.fonts.ready);
-
-      const metrics = await page.evaluate(() => {
-        const overflow = document.documentElement.scrollWidth > window.innerWidth;
-        const brokenImages = Array.from(document.querySelectorAll('img')).filter(
-          (img) => !img.complete || img.naturalWidth === 0,
-        ).length;
-        return {
-          overflow,
-          scrollWidth: document.documentElement.scrollWidth,
-          innerWidth: window.innerWidth,
-          brokenImages,
-          title: document.title,
-        };
-      });
-
-      const screenshotPath = join(ARTIFACTS_DIR, `home-${check.name}.png`);
-      await page.screenshot({ path: screenshotPath, fullPage: true });
-      await context.close();
-
-      if (consoleErrors.length > 0) {
-        failures.push(`${check.name}: console errors -> ${consoleErrors.join('; ')}`);
-      }
-      if (pageErrors.length > 0) {
-        failures.push(`${check.name}: page errors -> ${pageErrors.join('; ')}`);
-      }
-      if (metrics.brokenImages > 0) {
-        failures.push(`${check.name}: ${metrics.brokenImages} broken <img> elements`);
-      }
-      if (metrics.overflow) {
-        failures.push(
-          `${check.name}: horizontal overflow (${metrics.scrollWidth}px > ${metrics.innerWidth}px)`,
+    const coveredRoutes = new Set(SCREENSHOT_MATRIX.map((i) => i.route));
+    for (const route of ALL_ROUTES) {
+      if (!coveredRoutes.has(route)) {
+        await auditRoute(
+          browser,
+          baseUrl,
+          {
+            route,
+            name: `route-${route.replace(/\//g, '_')}`,
+            viewport: { width: 1440, height: 900 },
+            dark: false,
+            reducedMotion: 'no-preference',
+            screenshot: false,
+          },
+          failures,
         );
       }
-
-      console.log(
-        `QA [${check.name}] title="${metrics.title}" overflow=${metrics.overflow} brokenImages=${metrics.brokenImages} screenshot=.qa-artifacts/home-${check.name}.png`,
-      );
     }
+
+    await runInteractionChecks(browser, baseUrl, failures);
   } finally {
     if (browser) await browser.close();
     await new Promise((resolve) => server.close(resolve));
@@ -153,7 +266,7 @@ async function run() {
     process.exit(1);
   }
 
-  console.log('Visual QA passed across all checks.');
+  console.log(`Visual QA passed across all ${ALL_ROUTES.length} routes and interaction checks.`);
 }
 
 run().catch((err) => {

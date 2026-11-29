@@ -1,0 +1,76 @@
+---
+import { ArrowUpRight, Mail } from 'lucide-react';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ConversationStarter from '@/components/islands/ConversationStarter';
+import { SITE } from '@/data/site';
+---
+
+<BaseLayout
+  title={`Contact Stringus — ${SITE.name}`}
+  description="Reach Stringus in Dubai, UAE about Tinku Math, Android closed testing, upcoming studio bench apps, or everyday B2C problems worth solving."
+>
+  <section class="mx-auto max-w-6xl px-5 pt-12 pb-16 sm:px-8 sm:pt-16">
+    <div class="max-w-3xl">
+      <h1 class="font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
+        Start a conversation with Stringus
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">
+        Questions about Tinku Math, feedback from parents or Android testers, or an everyday
+        problem you think deserves calm software — reach us directly with zero marketing funnels.
+      </p>
+    </div>
+
+    <div class="mt-10">
+      <ConversationStarter client:load />
+    </div>
+
+    <div class="mt-12 grid gap-6 border-t border-border pt-10 md:grid-cols-2">
+      <div class="rounded-2xl border border-border bg-surface-elevated p-6">
+        <h2 class="font-display text-lg font-bold text-ink">Recommended studio mailboxes</h2>
+        <dl class="mt-4 space-y-3 text-sm">
+          <div>
+            <dt class="text-xs font-medium text-ink-muted">General organization &amp; ideas</dt>
+            <dd class="mt-1">
+              <a
+                href={`mailto:${SITE.contacts.primary}`}
+                class="inline-flex items-center gap-2 font-semibold text-accent hover:text-accent-hover"
+              >
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                <span>{SITE.contacts.primary}</span>
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt class="text-xs font-medium text-ink-muted">Tinku Math &amp; Play Store support</dt>
+            <dd class="mt-1">
+              <a
+                href={`mailto:${SITE.contacts.tinku}`}
+                class="inline-flex items-center gap-2 font-semibold text-accent hover:text-accent-hover"
+              >
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                <span>{SITE.contacts.tinku}</span>
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="rounded-2xl border border-border bg-surface-elevated p-6">
+        <h2 class="font-display text-lg font-bold text-ink">Follow founder updates</h2>
+        <div class="mt-4 flex flex-wrap gap-2.5">
+          {SITE.founder.socials.map((social) => (
+            <a
+              href={social.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-border bg-surface px-4 py-2 text-sm font-semibold text-ink no-underline transition-colors duration-150 hover:bg-surface-subtle"
+            >
+              <span>{social.platform}</span>
+              <ArrowUpRight className="h-4 w-4 text-accent" aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

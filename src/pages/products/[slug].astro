@@ -1,0 +1,256 @@
+---
+import { ArrowLeft, ArrowUpRight, CheckCircle2, Info, MessageSquare, ShieldCheck } from 'lucide-react';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import TinkuLiveSpecimen from '@/components/islands/TinkuLiveSpecimen';
+import { PRODUCTS, type Product } from '@/data/products';
+import { SITE } from '@/data/site';
+
+export function getStaticPaths() {
+  return PRODUCTS.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const isTinku = product.id === 'tinku';
+
+const softwareJsonLd = isTinku
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: product.name,
+      applicationCategory: 'EducationalApplication',
+      operatingSystem: 'Web, Android',
+      url: product.liveUrl,
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: SITE.name,
+        url: SITE.domain,
+      },
+    }
+  : undefined;
+---
+
+<BaseLayout
+  title={`${product.name} — ${SITE.name}`}
+  description={product.summary}
+  jsonLd={softwareJsonLd}
+>
+  <article class="mx-auto max-w-6xl px-5 pt-10 pb-16 sm:px-8 sm:pt-14 sm:pb-20">
+    <nav aria-label="Breadcrumb" class="mb-6">
+      <a
+        href="/products"
+        class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink-muted hover:text-ink"
+      >
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+        <span>All products &amp; studio bench</span>
+      </a>
+    </nav>
+
+    <div class="grid items-start gap-10 lg:grid-cols-12">
+      <div class={isTinku ? 'lg:col-span-6' : 'lg:col-span-8'}>
+        <div class="flex flex-wrap items-center gap-3">
+          {isTinku ? (
+            <img
+              src="/images/tinku/play-store-icon-512.png"
+              alt="Tinku Math icon"
+              width={56}
+              height={56}
+              class="h-14 w-14 rounded-2xl border border-border object-cover"
+            />
+          ) : null}
+          <span
+            class:list={[
+              'rounded-full px-3 py-1 text-xs font-semibold',
+              product.status === 'live'
+                ? 'bg-status-live-bg text-status-live'
+                : product.status === 'upcoming'
+                  ? 'bg-status-upcoming-bg text-status-upcoming'
+                  : 'bg-status-lab-bg text-status-lab',
+            ]}
+          >
+            {product.statusLabel}
+          </span>
+          <span class="text-xs font-medium text-ink-muted">{product.category}</span>
+        </div>
+
+        <h1 class="mt-5 font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
+          {product.name}
+        </h1>
+
+        <p class="mt-4 text-lg leading-relaxed text-ink-muted">{product.summary}</p>
+
+        <div class="mt-7 flex flex-wrap gap-3">
+          {product.liveUrl ? (
+            <a
+              href={product.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-12 items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-accent-ink no-underline transition-colors duration-150 hover:bg-accent-hover"
+            >
+              <span>Open Live Web App</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          ) : null}
+
+          <a
+            href={`/contact?topic=${product.slug}`}
+            class:list={[
+              'inline-flex min-h-12 items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold no-underline transition-colors duration-150',
+              product.liveUrl
+                ? 'border border-border-strong bg-surface-elevated text-ink hover:bg-surface-subtle'
+                : 'bg-accent text-accent-ink hover:bg-accent-hover',
+            ]}
+          >
+            <MessageSquare className="h-4 w-4" aria-hidden="true" />
+            <span>Ask a question about {product.name}</span>
+          </a>
+
+          {product.sourceRepo ? (
+            <a
+              href={product.sourceRepo}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-12 items-center gap-2 rounded-xl border border-border bg-surface-elevated px-4 py-3 text-sm font-semibold text-ink no-underline transition-colors duration-150 hover:bg-surface-subtle"
+            >
+              <span>Source repository</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          ) : null}
+        </div>
+
+        {product.disclosure ? (
+          <div class="mt-7 flex items-start gap-3 rounded-2xl border border-border-strong bg-surface-subtle p-5 text-sm leading-relaxed text-ink">
+            <Info className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+            <p>{product.disclosure}</p>
+          </div>
+        ) : null}
+      </div>
+
+      {isTinku ? (
+        <div class="lg:col-span-6">
+          <TinkuLiveSpecimen showProductPageLink={false} client:visible />
+        </div>
+      ) : (
+        <aside class="rounded-2xl border border-border bg-surface-elevated p-6 lg:col-span-4">
+          <h2 class="font-display text-lg font-bold text-ink">Initiative snapshot</h2>
+          <dl class="mt-4 divide-y divide-border text-sm">
+            <div class="py-3">
+              <dt class="text-xs text-ink-muted">Stage</dt>
+              <dd class="mt-1 font-semibold text-ink">{product.statusLabel}</dd>
+            </div>
+            <div class="py-3">
+              <dt class="text-xs text-ink-muted">Target platforms</dt>
+              <dd class="mt-1 font-medium text-ink">{product.platforms.join(' · ')}</dd>
+            </div>
+            <div class="py-3">
+              <dt class="text-xs text-ink-muted">Privacy posture</dt>
+              <dd class="mt-1 text-ink-muted">{product.privacyPosture}</dd>
+            </div>
+          </dl>
+        </aside>
+      )}
+    </div>
+
+    <div class="mt-14 grid gap-8 border-t border-border pt-12 md:grid-cols-2">
+      <div>
+        <h2 class="font-display text-2xl font-bold text-ink">Why we are building this</h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">{product.problemStatement}</p>
+      </div>
+      <div>
+        <h2 class="font-display text-2xl font-bold text-ink">How Stringus approaches it</h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">{product.approach}</p>
+      </div>
+    </div>
+
+    <div class="mt-12 grid gap-8 lg:grid-cols-12">
+      <div class="rounded-2xl border border-border bg-surface-elevated p-6 sm:p-8 lg:col-span-7">
+        <h2 class="font-display text-2xl font-bold text-ink">Design &amp; feature pillars</h2>
+        <ul class="mt-5 space-y-3.5">
+          {product.highlights.map((item) => (
+            <li class="flex items-start gap-3 text-sm leading-relaxed text-ink sm:text-base">
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-status-live" aria-hidden="true" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+
+        <h3 class="mt-8 font-display text-lg font-bold text-ink">What comes next</h3>
+        <ul class="mt-3 space-y-2 text-sm text-ink-muted">
+          {product.roadmapNext.map((step) => (
+            <li class="flex items-start gap-2.5">
+              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+              <span>{step}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="rounded-2xl border border-border bg-surface-elevated p-6 sm:p-8 lg:col-span-5">
+        <div class="flex items-center gap-2.5">
+          <ShieldCheck className="h-5 w-5 text-status-live" aria-hidden="true" />
+          <h2 class="font-display text-2xl font-bold text-ink">Privacy nutrition label</h2>
+        </div>
+
+        <dl class="mt-5 divide-y divide-border">
+          {product.privacyFacts.map((fact) => (
+            <div class="py-3.5">
+              <dt class="text-xs font-medium text-ink-muted">{fact.label}</dt>
+              <dd class="mt-1 text-sm font-semibold text-ink">{fact.value}</dd>
+            </div>
+          ))}
+          {product.androidPackage ? (
+            <div class="py-3.5">
+              <dt class="text-xs font-medium text-ink-muted">Android Application ID</dt>
+              <dd translate="no" class="mt-1 text-sm font-semibold text-ink">
+                {product.androidPackage}
+              </dd>
+            </div>
+          ) : null}
+        </dl>
+
+        {isTinku ? (
+          <a
+            href="https://tinku.stringus.com/privacy.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-hover"
+          >
+            <span>Read Tinku Math Play-verified Privacy Policy</span>
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        ) : null}
+      </div>
+    </div>
+
+    {product.faqs.length > 0 ? (
+      <section class="mt-14 border-t border-border pt-12">
+        <h2 class="font-display text-2xl font-bold text-ink sm:text-3xl">Common questions</h2>
+        <div class="mt-6 divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface-elevated">
+          {product.faqs.map((faq) => (
+            <details class="group p-5 sm:p-6">
+              <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-bold text-ink sm:text-lg">
+                <span>{faq.question}</span>
+                <span class="text-sm font-semibold text-accent group-open:hidden">+</span>
+                <span class="hidden text-sm font-semibold text-accent group-open:inline">−</span>
+              </summary>
+              <p class="mt-3 max-w-3xl text-sm leading-relaxed text-ink-muted sm:text-base">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+    ) : null}
+  </article>
+</BaseLayout>

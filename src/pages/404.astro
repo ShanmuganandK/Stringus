@@ -1,0 +1,42 @@
+---
+import { ArrowLeft } from 'lucide-react';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/data/site';
+---
+
+<BaseLayout
+  title={`Page Not Found — ${SITE.name}`}
+  description="The page you requested could not be found on stringus.com."
+>
+  <section class="mx-auto max-w-3xl px-5 py-20 sm:px-8">
+    <h1 class="font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
+      That page is not on this bench
+    </h1>
+    <p class="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">
+      The route you opened may have moved or does not exist. Jump back to the studio home, inspect
+      Tinku Math, or send us a quick question.
+    </p>
+
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a
+        href="/"
+        class="inline-flex min-h-12 items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-accent-ink no-underline transition-colors duration-150 hover:bg-accent-hover"
+      >
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+        <span>Back to Stringus home</span>
+      </a>
+      <a
+        href="/products/tinku"
+        class="inline-flex min-h-12 items-center rounded-xl border border-border-strong bg-surface-elevated px-5 py-3 text-sm font-semibold text-ink no-underline transition-colors duration-150 hover:bg-surface-subtle"
+      >
+        Open Tinku Math showcase
+      </a>
+      <a
+        href="/contact"
+        class="inline-flex min-h-12 items-center rounded-xl border border-border-strong bg-surface-elevated px-5 py-3 text-sm font-semibold text-ink no-underline transition-colors duration-150 hover:bg-surface-subtle"
+      >
+        Contact us
+      </a>
+    </div>
+  </section>
+</BaseLayout>
