@@ -99,7 +99,7 @@ export default function ConversationStarter() {
     });
 
     try {
-      const response = await fetch('/', {
+      const response = await fetch('/__forms.html', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: payload.toString(),
@@ -325,10 +325,10 @@ export default function ConversationStarter() {
                   aria-live="polite"
                   className="rounded-xl border border-brass bg-brass-soft p-4 text-sm text-ink"
                 >
-                  <p className="font-semibold">Local preview form endpoint is not hosted on Netlify yet.</p>
+                  <p className="font-semibold">We couldn’t deliver the form right now.</p>
                   <p className="mt-1 text-xs text-ink-muted">
-                    When live on Netlify, this submits automatically. In local preview, open your
-                    email app with your note pre-filled:
+                    You can still send this exact message directly from your email app — everything
+                    you wrote is already filled in:
                   </p>
                   <a
                     href={mailtoHref}
