@@ -70,8 +70,8 @@ Single source of truth lives in `src/data/products.ts`.
 
 - **Phase 0 — Antigravity Skills Upgrade (Complete):** Installed global UI/UX & engineering skills (`ui-ux-pro-max`, `impeccable`, `frontend-design`, `web-design-guidelines`, `react-best-practices`, `visual-qa`) in `~/.gemini/config/skills/`.
 - **Phase 1 — Local Git & Astro Foundation (Complete):** Initialized local `main` branch (no GitHub remote yet), documented `PLAN.md` & `AGENTS.md`, scaffolded Astro 5 + React + Tailwind v4 + TypeScript with lint/hex/typecheck/Playwright QA guards.
-- **Phase 2 & 3 — Design System & Multi-Page Build (In Progress):** Adopted `Precision Mineral & Signal Cobalt Workshop` visual system (`DESIGN.md`), confirmed primary org mailbox `hello@stringus.com` alongside `tinku@stringus.com`, confirmed **Tinku Math** as sole active shipping focus, and building interactive workbench + 11 static pages.
-- **Phase 4 — Audit, Visual QA & Cutover (Next):** Run `impeccable` critique/audit, `web-design-guidelines` review, multi-viewport Playwright QA, user review, then create & push to GitHub `origin` and configure Netlify `stringus.com` cutover.
+- **Phase 2 & 3 — Design System & Multi-Page Build (Complete):** Adopted `Precision Mineral & Signal Cobalt Workshop` visual system (`DESIGN.md`), confirmed primary org mailbox `hello@stringus.com` alongside `tinku@stringus.com`, confirmed **Tinku Math** as sole active shipping focus, and built the interactive workbench + 11 static pages.
+- **Phase 4 — Audit, Visual QA & Cutover (In Progress):** Completed `impeccable` critique/audit, `web-design-guidelines` review, multi-viewport Playwright QA, and live `hello@stringus.com` activation; ready to attach GitHub `origin`, push `main`, and configure Netlify `stringus.com` cutover.
 
 ---
 
