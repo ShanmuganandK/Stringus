@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build & Astro outputs
+dist/
+.astro/
+
+# Environment variables
+.env
+.env.*
+
+# QA & Playwright outputs
+.qa-artifacts/
+playwright-report/
+test-results/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.log
+.vscode/.history/

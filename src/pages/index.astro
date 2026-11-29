@@ -1,0 +1,72 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/data/site';
+import { PRODUCTS, LAB_EXPERIMENTS } from '@/data/products';
+---
+
+<BaseLayout
+  title={`${SITE.name} — Consumer App Studio`}
+  description={SITE.tagline}
+>
+  <main class="mx-auto max-w-5xl px-6 py-16">
+    <header class="border-b border-border pb-10">
+      <p class="text-sm font-medium uppercase tracking-widest text-accent">
+        {SITE.name} · {SITE.location} · Foundation Ready
+      </p>
+      <h1 class="mt-3 text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+        Thoughtful B2C apps for everyday problems.
+      </h1>
+      <p class="mt-4 max-w-2xl text-lg text-ink-muted">
+        {SITE.tagline} Founded by {SITE.founder.name}.
+      </p>
+    </header>
+
+    <section aria-labelledby="products-heading" class="mt-12">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="products-heading" class="text-2xl font-semibold text-ink">
+          Multi-Product Catalog (Phase 1 Baseline)
+        </h2>
+        <span class="text-sm text-ink-muted">
+          Full interactive UI &amp; dedicated pages planned for Phase 2–3
+        </span>
+      </div>
+
+      <ul class="mt-6 grid gap-5 sm:grid-cols-2">
+        {PRODUCTS.map((product) => (
+          <li class="rounded-xl border border-border bg-surface-elevated p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-accent">
+                {product.category}
+              </span>
+              <span class="rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent">
+                {product.statusLabel}
+              </span>
+            </div>
+            <h3 class="mt-3 text-xl font-semibold text-ink">{product.name}</h3>
+            <p class="mt-2 text-sm text-ink-muted">{product.summary}</p>
+            {product.disclosure && (
+              <p class="mt-3 rounded-lg bg-surface-subtle p-3 text-xs text-ink-muted">
+                {product.disclosure}
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="lab-heading" class="mt-12 border-t border-border pt-10">
+      <h2 id="lab-heading" class="text-2xl font-semibold text-ink">
+        Stringus Lab &amp; R&amp;D Initiatives
+      </h2>
+      <ul class="mt-4 grid gap-4 sm:grid-cols-2">
+        {LAB_EXPERIMENTS.map((item) => (
+          <li class="rounded-xl border border-border bg-surface-elevated p-5">
+            <h3 class="text-lg font-semibold text-ink">{item.name}</h3>
+            <p class="mt-1 text-xs font-medium text-accent">{item.stack}</p>
+            <p class="mt-2 text-sm text-ink-muted">{item.summary}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+</BaseLayout>

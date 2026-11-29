@@ -1,0 +1,36 @@
+/* Semantic Design Tokens — Warm Editorial Studio Baseline (refined in Phase 2) */
+:root {
+  --color-surface: #fbf9f5;
+  --color-surface-elevated: #ffffff;
+  --color-surface-subtle: #f3efe6;
+  --color-ink: #171614;
+  --color-ink-muted: #5c5850;
+  --color-border: #e3ddd1;
+  --color-accent: #1d4ed8;
+  --color-accent-ink: #ffffff;
+  --color-accent-soft: #e8effc;
+  --color-status-live: #166534;
+  --color-status-live-bg: #dcfce7;
+  --color-status-upcoming: #92400e;
+  --color-status-upcoming-bg: #fef3c7;
+  --color-status-lab: #4338ca;
+  --color-status-lab-bg: #e0e7ff;
+}
+
+[data-theme="dark"] {
+  --color-surface: #111110;
+  --color-surface-elevated: #1a1917;
+  --color-surface-subtle: #23211e;
+  --color-ink: #f4f1ea;
+  --color-ink-muted: #aba498;
+  --color-border: #2e2b26;
+  --color-accent: #60a5fa;
+  --color-accent-ink: #0b1220;
+  --color-accent-soft: #172554;
+  --color-status-live: #86efac;
+  --color-status-live-bg: #14532d;
+  --color-status-upcoming: #fcd34d;
+  --color-status-upcoming-bg: #451a03;
+  --color-status-lab: #a5b4fc;
+  --color-status-lab-bg: #1e1b4b;
+}
