@@ -11,30 +11,30 @@ const ROWS: ComparisonRow[] = [
   {
     dimension: 'Bringing people together',
     typicalApp:
-      'Connects users while collecting, retaining, and monetizing what people share on company servers.',
+      'Connects users while saving, indexing, and holding what people share on company servers.',
     stringusStandard:
-      'Stitches everyday solutions together to connect people—without storing your shared data on organization servers.',
+      'Connects everyday tools and people cleanly while storing zero shared data on organization servers.',
   },
   {
-    dimension: 'Security & privacy',
+    dimension: 'Security and privacy',
     typicalApp:
-      'User content fuels ad profiling, trackers, and opaque AI data pipelines.',
+      'User entries feed ad targeting, analytics trackers, and third-party AI training pipelines.',
     stringusStandard:
-      'Security and privacy come first by construction, with zero ad trackers and zero hidden server storage.',
+      'Security and privacy come first, with zero ad trackers and no silent cloud storage.',
   },
   {
     dimension: 'Data ownership',
     typicalApp:
-      'Held and controlled inside the organization’s closed cloud account.',
+      'Kept inside an account owned and controlled by the platform.',
     stringusStandard:
-      'Owned entirely by the customer, never by Stringus.',
+      'Owned completely by the customer, never by Stringus.',
   },
   {
-    dimension: 'Export & portability',
+    dimension: 'Export and reuse',
     typicalApp:
-      'Difficult to leave or reuse your own records elsewhere.',
+      'Hard to pull out or reuse your own records cleanly elsewhere.',
     stringusStandard:
-      'Every piece of data is built to be exported and freely usable by you.',
+      'Every record can be exported and used directly by the customer anytime.',
   },
 ];
 
@@ -49,9 +49,8 @@ export default function StandardComparator() {
             How Stringus differs in an AI and cloud-first world
           </h2>
           <p className="mt-2 max-w-2xl text-base text-ink-muted">
-            Many platforms—from social networks to cloud forms and AI apps—bring people together
-            while keeping everything they share. Flip the switch to compare that model against
-            Stringus.
+            Social apps, online form platforms, and AI tools all bring people together while keeping
+            what they share. Switch tabs to compare that setup with Stringus.
           </p>
         </div>
 

@@ -13,7 +13,7 @@ interface Props {
 }
 
 const {
-  title = `${SITE.name} — Everyday Consumer Apps`,
+  title = `${SITE.name} | Software That Connects People`,
   description = SITE.tagline,
   jsonLd,
 } = Astro.props;
@@ -27,11 +27,6 @@ const organizationSchema = {
   url: SITE.domain,
   description: SITE.tagline,
   email: SITE.contacts.primary,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Dubai',
-    addressCountry: 'AE',
-  },
 };
 
 const schemas = Array.isArray(jsonLd)

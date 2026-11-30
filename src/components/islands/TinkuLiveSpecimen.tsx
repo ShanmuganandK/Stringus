@@ -13,7 +13,7 @@ interface DemoQuestion {
 const DEMO_QUESTIONS: DemoQuestion[] = [
   {
     id: 'make-ten',
-    skillLabel: 'Grade 1 · Making 10',
+    skillLabel: 'Grade 1 | Making 10',
     prompt: '7 + 5 = ?',
     visualKind: 'make-ten',
     options: [
@@ -33,18 +33,18 @@ const DEMO_QUESTIONS: DemoQuestion[] = [
         hint: 'Count carefully from 10: 7 + 3 reaches 10, then add the 2 remaining dots.',
       },
     ],
-    celebration: 'Spot on — 7 + 3 makes 10, and 2 more reaches 12.',
+    celebration: 'Spot on. Making 10 with 7 + 3 leaves 2 more, which gives 12.',
   },
   {
     id: 'place-value',
-    skillLabel: 'Grade 1 · Tens & Ones',
+    skillLabel: 'Grade 1 | Tens and Ones',
     prompt: '2 tens + 4 ones = ?',
     visualKind: 'place-value',
     options: [
       {
         value: '6',
         isCorrect: false,
-        hint: 'Each tall bar holds 10 blocks — count 10, 20, then add 4 single cubes.',
+        hint: 'Each tall bar holds 10 blocks. Count 10, 20, then add the 4 single cubes.',
       },
       {
         value: '24',
@@ -57,18 +57,18 @@ const DEMO_QUESTIONS: DemoQuestion[] = [
         hint: 'Check the tens place first: there are 2 ten-bars, not 4.',
       },
     ],
-    celebration: 'Right! 2 ten-bars equal 20, plus 4 ones equals 24.',
+    celebration: 'Right! 2 ten-bars make 20, plus 4 ones equals 24.',
   },
   {
     id: 'coins',
-    skillLabel: 'Grade 2 · Coins & Counting',
+    skillLabel: 'Grade 2 | Coins and Counting',
     prompt: 'Total value of these coins?',
     visualKind: 'coins',
     options: [
       {
         value: '15',
         isCorrect: false,
-        hint: 'Three 5-unit coins make 15 — remember to include the 2-unit coin too.',
+        hint: 'Three 5-unit coins make 15. Remember to count the 2-unit coin too.',
       },
       {
         value: '17',
@@ -81,7 +81,7 @@ const DEMO_QUESTIONS: DemoQuestion[] = [
         hint: 'Skip count by fives: 5, 10, 15, then add 2.',
       },
     ],
-    celebration: 'Well counted — 5, 10, 15, and 2 more gives 17.',
+    celebration: 'Well counted: 5, 10, 15, and 2 more gives 17.',
   },
 ];
 
@@ -89,7 +89,7 @@ const PRIVACY_METRICS = [
   { label: 'Accounts or sign-ups', value: '0' },
   { label: 'Third-party trackers & ads', value: '0' },
   { label: 'Android OS permissions', value: '0' },
-  { label: 'Ready G1–G2 skills', value: '36' },
+  { label: 'Ready Grades 1 and 2 skills', value: '36' },
   { label: 'Misconception hints', value: '85' },
   { label: 'Parent coaching tips', value: '84' },
 ];

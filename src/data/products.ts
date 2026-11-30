@@ -49,52 +49,51 @@ export const PRODUCTS: Product[] = [
     route: '/products/tinku',
     name: 'Tinku Math',
     status: 'live',
-    statusLabel: 'Live Web PWA · Android in Play Review',
+    statusLabel: 'Live Web PWA | Android in Play Review',
     isCurrentFocus: true,
-    category: 'Education · Ages 6–8',
-    tagline: 'Gentle, offline-first math practice for Grades 1–2.',
+    category: 'Education | Ages 6 to 8',
+    tagline: 'Offline-first math practice for Grades 1 and 2.',
     summary:
-      'Built around Tinku the elephant, Tinku Math delivers procedurally generated practice with targeted misconception hints, spaced repetition, and a calm PIN-gated Parent Zone.',
+      'Built around Tinku the elephant, Tinku Math gives children steady practice with targeted hints, spaced review, and a quiet PIN-protected Parent Zone.',
     problemStatement:
-      'Most kids math apps bury early learners under loud streak timers, banner ads, account walls, and telemetry SDKs while showing red failure screens when a child slips.',
+      'Most math apps for young kids pack in streak timers, banner ads, mandatory sign-ups, and tracking SDKs, then flash harsh red error screens when a child misses a question.',
     approach:
-      'Tinku Math pairs 27 deterministic procedural question generators with 85 concise misconception-specific hints and 84 parent coaching insights, keeping 100% of progress inside on-device storage with zero network dependency.',
+      'Tinku Math pairs 27 question generators with 85 short hints tailored to common mistakes and 84 parent coaching notes. Progress stays in local device storage with zero network calls.',
     platforms: ['Web PWA', 'Android (Capacitor 8)'],
     liveUrl: 'https://tinku.stringus.com',
     androidPackage: 'com.stringus.tinku',
-    privacyPosture:
-      '100% on-device storage · 0 accounts · 0 ads · 0 trackers · 0 Android OS permissions',
+    privacyPosture: 'On-device storage | 0 accounts | 0 ads | 0 trackers | 0 Android permissions',
     privacyFacts: [
-      { label: 'Accounts & Cloud Sync', value: 'None — 100% localStorage' },
-      { label: 'Advertising & Trackers', value: 'Zero SDKs, zero off-origin calls' },
-      { label: 'Android Permissions', value: 'Zero OS permissions requested' },
-      { label: 'Data Portability', value: 'Parent-triggered JSON export & import' },
+      { label: 'Accounts & Cloud Sync', value: 'None. Saved only in localStorage on your device.' },
+      { label: 'Advertising & Trackers', value: 'Zero tracking SDKs and zero off-origin requests.' },
+      { label: 'Android Permissions', value: 'Zero OS permissions requested.' },
+      { label: 'Data Portability', value: 'Export or import your full progress as JSON anytime.' },
     ],
     highlights: [
-      '36 ready skills across 27 pure procedural generators (Grades 1–2; Grade 3 planned)',
-      '85 misconception-targeted hints and 84 diagnostic parent coaching tips',
-      'Non-punitive feedback flow with calm reveal and unscored bonus confidence check',
+      '36 ready skills across 27 question generators (Grades 1 and 2 live, Grade 3 planned)',
+      '85 short hints aimed at specific mistakes and 84 parent coaching notes',
+      'Calm answer reveals and an unscored bonus question instead of harsh failure screens',
     ],
     roadmapNext: [
-      'Complete Google Play 14-day closed testing and public store rollout',
-      'Expand Grade 3 curriculum modules once Grade 1–2 launch stabilizes',
-      'Continue refining tactile learning aids and parent backup ergonomics',
+      'Finish Google Play 14-day closed testing and roll out publicly',
+      'Add Grade 3 lessons once the Grades 1 and 2 launch settles',
+      'Keep improving tactile math visuals and backup import tools',
     ],
     faqs: [
       {
-        question: 'Does Tinku Math require an internet connection or login?',
+        question: 'Does Tinku Math need an internet connection or login?',
         answer:
-          'No. Once loaded in your browser or installed on Android, Tinku Math runs completely offline with zero user accounts, logins, or cloud servers.',
+          'No. Once loaded in your browser or installed on Android, Tinku Math works completely offline with no accounts, logins, or cloud servers.',
       },
       {
-        question: 'How is Android availability progressing?',
+        question: 'When will the Android app be public?',
         answer:
-          'The Android Capacitor 8 release (com.stringus.tinku) is actively moving through Google Play closed testing and review. The full Web PWA is live today at tinku.stringus.com.',
+          'The Android Capacitor 8 release (com.stringus.tinku) is currently moving through Google Play closed testing and review. You can use the full Web PWA today at tinku.stringus.com.',
       },
       {
-        question: 'What curriculum does it follow?',
+        question: 'What topics does it cover?',
         answer:
-          'Grade 1 and Grade 2 fundamentals (36 skills covering counting, place value, addition, subtraction, early multiplication, shapes, measurement, coins, clocks, pictographs, and basic fractions) using region-neutral visuals.',
+          'Grades 1 and 2 math across 36 skills: counting, place value, addition, subtraction, early multiplication, shapes, measurement, coins, clocks, pictographs, and basic fractions using region-neutral visuals.',
       },
     ],
   },
@@ -107,39 +106,39 @@ export const PRODUCTS: Product[] = [
     statusLabel: 'Upcoming',
     isCurrentFocus: false,
     category: 'Personal Productivity',
-    tagline: 'Calm, instant, offline-first personal notes.',
+    tagline: 'Quick, offline personal notes you actually own.',
     summary:
-      'A focused personal capture and reference workspace designed for fast startup, instant local search, and full ownership without forced subscriptions or cloud lock-in.',
+      'A fast writing and reference app built for quick startup, local search, and plain file ownership without forced cloud accounts or subscriptions.',
     problemStatement:
-      'Modern note apps increasingly resemble heavy enterprise wikis with slow cold starts, mandatory cloud sign-in, and recurring paywalls just to save plain personal thoughts.',
+      'Many note apps have grown into slow workspaces that demand a cloud login and recurring payments just to save a grocery list or a quick idea.',
     approach:
-      'Stringus Notes prioritizes sub-second launch, local-first Markdown/text portability, predictable folder/tag organization, and clean typography for daily clarity.',
+      'Stringus Notes opens quickly, keeps notes in plain local storage, searches instantly offline, and exports cleanly whenever you want to move them.',
     platforms: ['Web PWA', 'Android (Planned)'],
-    privacyPosture: 'Offline-first design · Local ownership · Zero ad tracking',
+    privacyPosture: 'Offline first | Local file ownership | Zero ad trackers',
     privacyFacts: [
       { label: 'Storage Model', value: 'Local-first device storage' },
       { label: 'Export Format', value: 'Plain readable files (planned)' },
       { label: 'Monetization Noise', value: 'No ads or attention traps' },
     ],
     highlights: [
-      'Distraction-free writing and quick capture',
-      'Fast local indexing and portable exports',
-      'Built for daily clarity instead of bloated workspace sprawl',
+      'Fast capture without workspace bloat',
+      'Instant local search across notes',
+      'Clean plain-text and Markdown export owned by you',
     ],
     roadmapNext: [
-      'Begin active prototyping after Tinku Math Android launch stabilizes',
-      'Design offline search and conflict-safe local backup format',
+      'Begin active prototyping after Tinku Math Android launch settles',
+      'Design offline search and a reliable local backup format',
     ],
     faqs: [
       {
         question: 'When will Stringus Notes start active development?',
         answer:
-          'Active focus remains dedicated solely to Tinku Math right now. Stringus Notes is queued as our next upcoming productivity initiative once Tinku clears launch milestones.',
+          'Active work stays dedicated to Tinku Math right now. Stringus Notes is queued next once Tinku clears its launch milestones.',
       },
       {
         question: 'Will it lock notes inside a proprietary cloud?',
         answer:
-          'No. Local ownership and clean plain-text portability are core design constraints before writing a single screen.',
+          'No. Local ownership and plain-text portability are firm design rules before we build a single screen.',
       },
     ],
   },
@@ -154,17 +153,17 @@ export const PRODUCTS: Product[] = [
     category: 'Personal Security',
     tagline: 'On-device encrypted password and card reference vault.',
     summary:
-      'Evolving from our internal Android Kotlin security prototype featuring AES-256-GCM local encryption, password expiry tracking, and biometric-gated card-based organization.',
+      'Evolving from an internal Android Kotlin security prototype using AES-256-GCM local encryption, password expiry reminders, and biometric unlock.',
     problemStatement:
-      'Many everyday users keep sensitive credentials and reference details scattered in unencrypted notes or rely on subscription clouds they do not want holding personal secrets.',
+      'People often save sensitive logins and card notes inside unencrypted phone memos or hand them over to cloud vaults they would rather not trust.',
     approach:
-      'Building on Stringus’s internal Android Kotlin vault prototype (AES-256-GCM encryption, expiry alerts, structured notes, and biometric unlock), any future evolution keeps keys and encrypted vaults strictly on the user’s device.',
+      'Keys and encrypted vaults stay strictly on your own phone using AES-256-GCM local encryption and device biometrics. Stringus servers never receive or hold a single secret.',
     platforms: ['Android (Kotlin Prototype)'],
-    privacyPosture: 'Zero-server local encryption (AES-256-GCM) · No cloud card storage',
+    privacyPosture: 'On-device AES-256-GCM encryption | Zero server storage',
     privacyFacts: [
       { label: 'Encryption Standard', value: 'AES-256-GCM on device' },
       { label: 'Server Footprint', value: 'Zero backend storage or sync' },
-      { label: 'Access Control', value: 'Device lock & biometric gate' },
+      { label: 'Access Control', value: 'Device lock and biometric gate' },
     ],
     highlights: [
       'AES-256-GCM encryption and biometric unlock architecture',
@@ -173,17 +172,17 @@ export const PRODUCTS: Product[] = [
     ],
     roadmapNext: [
       'Evaluate standalone password vs personal reference vault scope against PCI DSS expectations',
-      'Keep architecture strictly local-only before committing to a public release track',
+      'Keep the architecture strictly local-only before committing to a public release',
     ],
     faqs: [
       {
         question: 'Why does Stringus highlight PCI DSS boundaries here?',
         answer:
-          'Storing payment card numbers carries strict security and compliance responsibilities. By keeping the design strictly on-device with zero Stringus backend servers ever touching cardholder data, we maintain clear architectural boundaries before deciding whether card storage remains in scope.',
+          'Storing payment card numbers carries strict security and compliance rules. By keeping the design strictly on-device with zero Stringus backend servers ever touching cardholder data, we keep clear architectural boundaries before deciding whether card storage remains in scope.',
       },
     ],
     disclosure:
-      'Architecture Disclosure: Designed strictly as an on-device, zero-server personal vault to respect PCI DSS boundaries — Stringus never transmits, processes, or stores cardholder data or secrets on backend servers.',
+      'Architecture Disclosure: Designed strictly as an on-device, zero-server personal vault to respect PCI DSS boundaries. Stringus never transmits, processes, or stores cardholder data or secrets on backend servers.',
   },
   {
     id: 'nifty-tracker',
@@ -194,15 +193,15 @@ export const PRODUCTS: Product[] = [
     statusLabel: 'In Exploration',
     isCurrentFocus: false,
     category: 'Market Companion',
-    tagline: 'Clean Nifty 50 intraday tracking without brokerage clutter.',
+    tagline: 'Focused Nifty 50 intraday charts without brokerage clutter.',
     summary:
-      'Derived from an internal React Native market-companion prototype, combining intraday 15-minute price charts, previous-day close references, volume bars, and market-session status in one focused view.',
+      'Derived from an internal React Native market-companion prototype combining 15-minute intraday charts, previous close lines, volume bars, and market-session status in one clear screen.',
     problemStatement:
-      'Checking intraday movement on the Nifty 50 often means opening heavy brokerage apps packed with order tickets, margin promos, and distracting alerts.',
+      'Checking where the Nifty 50 stands during the day usually means opening heavy brokerage apps packed with order tickets, margin prompts, and constant popups.',
     approach:
-      'A calm, read-only market companion built around 15-minute intraday curves, previous-close reference lines, volume context, and live market open/closed indicators.',
+      'A calm, read-only companion built around 15-minute price curves, yesterday’s closing level, volume bars, and live market open or closed status.',
     platforms: ['Android / Mobile (React Native Prototype)'],
-    privacyPosture: 'Read-only market monitoring companion · Informational scope only',
+    privacyPosture: 'Read-only market view | Zero brokerage credentials needed',
     privacyFacts: [
       { label: 'Brokerage Credentials', value: 'Never requested' },
       { label: 'Scope', value: 'Read-only market visualization' },
@@ -210,12 +209,12 @@ export const PRODUCTS: Product[] = [
     ],
     highlights: [
       '15-minute intraday chart cadence with previous-day close line',
-      'Volume bar breakdowns and live market open/closed indicator',
+      'Volume bar breakdowns and live market open or closed indicator',
       'Focused single-purpose interface without trading noise',
     ],
     roadmapNext: [
       'Assess reliable public market-data licensing before moving past exploration',
-      'Keep strictly informational with zero brokerage execution or financial advice',
+      'Keep strictly informational with zero order execution or financial advice',
     ],
     faqs: [
       {
@@ -234,28 +233,28 @@ export const PRODUCTS: Product[] = [
     statusLabel: 'Concept / Lab',
     isCurrentFocus: false,
     category: 'Media Player UI',
-    tagline: 'Ad-free bring-your-own-playlist streaming player interface.',
+    tagline: 'Clean player interface for your own playlists, with zero ads.',
     summary:
-      'A thoughtful player client focused purely on playback ergonomics, clean EPG/channel navigation, and calm living-room/mobile controls for user-supplied streams.',
+      'A media player shell focused on readable guide browsing, smooth remote and touch controls, and uncluttered playback for streams you supply yourself.',
     problemStatement:
-      'Many IPTV and playlist players feel stuck in cluttered 2010s UI designs stuffed with banner ads, sluggish channel lists, and confusing remote navigation.',
+      'Many IPTV and playlist players feel stuck in dated interfaces buried under banner ads, sluggish channel lists, and clumsy remote navigation.',
     approach:
-      'Design a crisp, fast bring-your-own-playlist player shell focused entirely on legibility, keyboard/remote D-pad ergonomics, and clean EPG browsing.',
+      'Build a crisp, fast bring-your-own-playlist player interface focused purely on typography, channel guide layout, and comfortable TV remote and touch controls.',
     platforms: ['Mobile & TV Interface (Concept)'],
-    privacyPosture: 'Player interface only · Zero hosted media · No ad SDKs',
+    privacyPosture: 'Player interface only | Zero hosted media | Zero ad SDKs',
     privacyFacts: [
-      { label: 'Media Hosting', value: 'None — user-supplied playlists only' },
-      { label: 'Playlist Privacy', value: 'Stored locally on device' },
+      { label: 'Media Hosting', value: 'None. Uses only playlists you supply yourself.' },
+      { label: 'Playlist Privacy', value: 'Stored locally on your device' },
       { label: 'Ad SDKs', value: 'Zero pre-roll or banner ads' },
     ],
     highlights: [
-      'Keyboard, remote, and touch-friendly EPG & channel browsing',
-      'Clean visual hierarchy free from clutter or dark patterns',
+      'Keyboard, TV remote, and touch-friendly channel guide browsing',
+      'Clear visual hierarchy free from dark patterns',
       'Bring-your-own playlist architecture',
     ],
     roadmapNext: [
-      'Remain in concept phase while Tinku Math completes launch',
-      'Validate responsive living-room TV and mobile playback controls',
+      'Stay in concept stage while Tinku Math completes launch',
+      'Validate responsive TV and mobile playback controls',
     ],
     faqs: [
       {
@@ -274,16 +273,16 @@ export const LAB_EXPERIMENTS: LabExperiment[] = [
     id: 'mindcraft-games',
     name: 'Mindcraft Games',
     stage: 'Internal R&D Exploration',
-    stack: 'React Native · Expo · TypeScript',
+    stack: 'React Native | Expo | TypeScript',
     summary:
-      'Multi-game casual platform exploring modular mini-game architecture and consistent mobile interaction patterns.',
+      'Multi-game casual platform testing modular mini-game design and steady mobile touch controls.',
   },
   {
     id: 'prime-number-ai',
     name: 'Prime Number AI: The Dimensions Project',
     stage: 'Internal R&D Exploration',
-    stack: 'Python · Feature Engineering · Neural Networks',
+    stack: 'Python | Feature Engineering | Neural Networks',
     summary:
-      'Experimental ML research modeling integers as multi-dimensional arithmetic entities (primorial endings, parity densities, digit-sum ratios) to study structural prime footprints.',
+      'Experimental ML research modeling integers as multi-dimensional arithmetic entities to inspect structural prime patterns.',
   },
 ];

@@ -6,8 +6,8 @@ import { SITE } from '@/data/site';
 ---
 
 <BaseLayout
-  title={`About Stringus — ${SITE.name} (${SITE.location})`}
-  description="Learn how Stringus in Dubai, UAE brings people together with everyday technology while keeping security first, storing zero customer data, and making everything exportable."
+  title={`About Stringus | ${SITE.name}`}
+  description="How Stringus brings people together with everyday apps while keeping security first, storing zero customer data, and letting users export everything."
 >
   <section class="mx-auto max-w-6xl px-5 pt-12 pb-16 sm:px-8 sm:pt-16">
     <div class="grid gap-10 lg:grid-cols-12">
@@ -27,27 +27,27 @@ import { SITE } from '@/data/site';
         <h2 class="font-display text-lg font-bold text-ink">Organization overview</h2>
         <dl class="mt-4 divide-y divide-border text-sm">
           <div class="flex justify-between gap-4 py-3">
-            <dt class="text-ink-muted">Organization</dt>
+            <dt class="text-ink-muted">Brand</dt>
             <dd class="font-semibold text-ink">{SITE.name}</dd>
           </div>
           <div class="flex justify-between gap-4 py-3">
-            <dt class="text-ink-muted">Location</dt>
-            <dd class="font-semibold text-ink">{SITE.location}</dd>
+            <dt class="text-ink-muted">Domain</dt>
+            <dd class="font-semibold text-ink">stringus.com</dd>
           </div>
           <div class="flex justify-between gap-4 py-3">
             <dt class="text-ink-muted">Data model</dt>
-            <dd class="font-semibold text-status-live">Zero server storage · Exportable</dd>
+            <dd class="font-semibold text-status-live">Zero server storage | Exportable</dd>
           </div>
           <div class="flex justify-between gap-4 py-3">
-            <dt class="text-ink-muted">Primary focus today</dt>
+            <dt class="text-ink-muted">Active product today</dt>
             <dd class="font-semibold text-accent">Tinku Math</dd>
           </div>
           <div class="flex justify-between gap-4 py-3">
-            <dt class="text-ink-muted">Documented bench items</dt>
+            <dt class="text-ink-muted">Bench initiatives</dt>
             <dd class="tabular-nums font-semibold text-ink">{PRODUCTS.length - 1}</dd>
           </div>
           <div class="flex justify-between gap-4 py-3">
-            <dt class="text-ink-muted">Direct contact</dt>
+            <dt class="text-ink-muted">Direct email</dt>
             <dd class="font-semibold text-ink">
               <a href={`mailto:${SITE.contacts.primary}`} class="text-accent hover:text-accent-hover">
                 {SITE.contacts.primary}
@@ -61,40 +61,38 @@ import { SITE } from '@/data/site';
     <div class="mt-14 divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface-elevated">
       <div class="grid gap-4 p-6 sm:grid-cols-12 sm:p-8">
         <h2 class="font-display text-xl font-bold text-ink sm:col-span-4">
-          Connected without surrendering what you share
+          Connected without handing over what you share
         </h2>
         <p class="text-base leading-relaxed text-ink-muted sm:col-span-8">
-          Many platforms—from social networks to cloud form services and AI tools—bring people
-          together while keeping everything users share on company servers. Stringus stitches
-          practical tools together so people stay connected while owning, exporting, and using every
-          piece of their own data.
+          Social networks, cloud form tools, and AI platforms often connect people by storing
+          everything they type onto company servers. Stringus builds tools that help people connect
+          and stay organized while keeping ownership and export control completely with the customer.
         </p>
       </div>
 
       <div class="grid gap-4 p-6 sm:grid-cols-12 sm:p-8">
         <h2 class="font-display text-xl font-bold text-ink sm:col-span-4">
-          Security and zero-storage privacy by CI
+          Security checked in automated tests
         </h2>
         <div class="flex items-start gap-3 text-base leading-relaxed text-ink-muted sm:col-span-8">
           <ShieldCheck className="mt-1 h-5 w-5 shrink-0 text-status-live" aria-hidden="true" />
           <p>
             On Tinku Math, automated build tests verify zero authentication SDKs, zero off-origin
-            network calls, zero Android OS permissions, and full JSON export/import. We carry that
-            same discipline onto <span translate="no">stringus.com</span> — self-hosted fonts and
-            zero analytics trackers.
+            network calls, zero Android OS permissions, and full JSON export and import. On{' '}
+            <span translate="no">stringus.com</span>, fonts are self-hosted and analytics trackers
+            stay at zero.
           </p>
         </div>
       </div>
 
       <div class="grid gap-4 p-6 sm:grid-cols-12 sm:p-8">
         <h2 class="font-display text-xl font-bold text-ink sm:col-span-4">
-          One active focus and honest boundaries
+          One active focus and clear limits
         </h2>
         <p class="text-base leading-relaxed text-ink-muted sm:col-span-8">
-          Active engineering focus stays dedicated to Tinku Math today. When exploratory ideas touch
-          sensitive spaces — such as on-device encrypted vault references (PCI-aware zero-server
-          design) or bring-your-own-playlist playback in Stream Interface — we state architectural
-          boundaries clearly upfront.
+          Active engineering work stays focused on Tinku Math today. Where upcoming ideas touch
+          sensitive areas, such as an on-device encrypted vault (respecting PCI DSS limits) or a
+          bring-your-own-playlist media player interface, we state those boundaries plainly upfront.
         </p>
       </div>
     </div>
@@ -106,7 +104,7 @@ import { SITE } from '@/data/site';
             Engineering &amp; ML R&amp;D Lab
           </h2>
           <p class="mt-2 text-base text-ink-muted">
-            Internal explorations powering future capabilities across Stringus.
+            Internal explorations testing ideas that may inform future Stringus releases.
           </p>
         </div>
         <a

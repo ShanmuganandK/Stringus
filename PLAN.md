@@ -1,16 +1,16 @@
 # Stringus Organization Website — Master Plan
 
 **Organization:** Stringus (`https://stringus.com`)  
-**Location:** Dubai, UAE (pre-registration independent IT organization — prominently displayed across site, JSON-LD, and privacy policy; digital contacts only, no physical street address)  
+**Scope:** Independent IT organization (pre-registration: share brand, domains `stringus.com` / `tinku.stringus.com`, and digital email contacts only; zero location/address details and zero GitHub links)  
 **Digital Contacts:** `hello@stringus.com` (organization & ideas) · `tinku@stringus.com` (Tinku Math support)  
-**Tagline & Philosophy:** Stringus (“String Us”) builds everyday technology that brings people together—putting security first, storing none of what you share, and ensuring every byte remains owned by you, exportable and usable on your own terms.
+**Tagline & Philosophy:** Stringus builds everyday apps that bring people together, put security first, store none of what you share, and let you export and use every record yourself.
 
 ---
 
 ## 1. Strategic Direction & Visual Concept
 
-- **Positioning:** Human-first independent B2C software organization — contrasting AI/social/form platforms that store shared user data by stitching together everyday solutions where security is first, zero customer data is stored by the organization, and all data stays customer-owned, exportable, and usable.
-- **Visual Direction:** *Precision Mineral & Signal Cobalt Workshop* ([DESIGN.md](DESIGN.md)) — bespoke human-chain hero artwork (`public/images/stringus-hero.webp`, people holding hands forming a continuous string), daylight-first surface palette with an intentional deep-ink dark mode, crisp display/body typography via self-hosted `@fontsource-variable` fonts, and a subtle interactive **Resonance String** motif.
+- **Positioning:** Human-first independent B2C software organization contrasting social networks, online form tools, and AI platforms that store shared user data by connecting people while storing zero customer data and keeping every record exportable and owned by the user.
+- **Visual Direction:** *Precision Mineral & Signal Cobalt Workshop* ([DESIGN.md](DESIGN.md)) with bespoke editorial hero art (`public/images/stringus-hero.webp`, seven people each gripping the same shared cobalt-and-brass string; previous holding-hands artwork preserved in `assets-archive/`), daylight-first surface palette + dark mode, self-hosted `@fontsource-variable` fonts, and human-authored copy free of long hyphens (`—`/`–`) or AI tells.
 - **Privacy Stance on `stringus.com`:** Zero third-party trackers, zero ad pixels, zero external font CDNs.
 
 ---
@@ -64,6 +64,6 @@ Single source of truth lives in `src/data/products.ts`.
 ## 4. Confirmed Decisions & Deployment Status
 
 1. **Active Product Focus:** **Tinku Math** is Stringus's sole active focus today; bench items remain clearly labeled.
-2. **Organization-Only Posture:** Removed all personal names, personal social handles, personal GitHub links, `/founder`, and `/shan`, while keeping **Dubai, UAE** and digital mailboxes (`hello@stringus.com`, `tinku@stringus.com`) with zero fabricated street address prior to formal registration.
-3. **Skills Installed Globally:** UI/UX skills (`ui-ux-pro-max`, `impeccable`, `frontend-design`, `web-design-guidelines`, `react-best-practices`, `visual-qa`) plus image & visual asset skills (`canvas-design`, `algorithmic-art`, `banner-design`, `brand`, `hero-image-craft`).
-4. **Hosting & Repo:** Deployed via Netlify (`npm run build` → `dist/`) linked to private GitHub repo `ShanmuganandK/Stringus` (`main`).
+2. **Organization-Only & Pre-Registration Posture:** Removed all personal names, handles, GitHub links, `/founder`, `/shan`, and all location/address indications (`Dubai`, `UAE`, `PostalAddress`) until formal registration, sharing only the Stringus brand, domain, and digital email contacts (`hello@stringus.com`, `tinku@stringus.com`).
+3. **Human Writing & Visual Skills Installed Globally:** UI/UX skills (`ui-ux-pro-max`, `impeccable`, `frontend-design`, `web-design-guidelines`, `react-best-practices`, `visual-qa`), visual/image skills (`canvas-design`, `algorithmic-art`, `banner-design`, `brand`, `hero-image-craft`), and human writing/brand skills (`humanizer`, `copywriting`, `copy-editing`, `writing-guidelines`, `brand-guidelines`).
+4. **Hosting & Repo:** Deployed via Netlify (`npm run build` → `dist/`) linked to private GitHub repo (`main`).

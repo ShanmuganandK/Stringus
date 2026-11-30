@@ -11,27 +11,27 @@ interface StringNode {
 const NODES: StringNode[] = [
   {
     id: 'connected',
-    label: 'People connected, not mined',
+    label: 'Holding the same string',
     xPercent: 18,
     cx: 120,
     detail:
-      'Stringus means stringing people together with everyday technology—without turning what you share into an organization’s data asset.',
+      'Stringus means people connected through simple everyday apps, without handing what they share over to a company server.',
   },
   {
     id: 'zero-storage',
-    label: 'Security first, zero data stored',
+    label: 'Security first, zero stored data',
     xPercent: 50,
     cx: 300,
     detail:
-      'Unlike social and form platforms that retain customer submissions on central servers, Stringus puts security first and does not store your data.',
+      'Social networks and online form tools keep customer submissions on their servers. Stringus puts security first and stores none of your data.',
   },
   {
     id: 'exportable',
-    label: 'Owned & exportable by you',
+    label: 'Owned and exportable by you',
     xPercent: 82,
     cx: 480,
     detail:
-      'Every solution is stitched together so your data belongs strictly to you—always exportable and usable outside our apps.',
+      'Every solution is built so your records belong to you. Export your data anytime and use it freely outside our apps.',
   },
 ];
 
@@ -133,7 +133,7 @@ export default function ResonanceString() {
     <div className="mt-8 rounded-xl border border-border bg-surface-elevated p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-xs font-semibold text-ink-muted">
-          Studio commitment string — pluck or choose a pin
+          Shared studio string. Pluck the cord or choose a pin:
         </span>
         <span className="tabular-nums text-xs font-medium text-accent">
           {NODES.findIndex((n) => n.id === activeId) + 1} of {NODES.length}

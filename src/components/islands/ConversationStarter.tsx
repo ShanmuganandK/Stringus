@@ -119,7 +119,7 @@ export default function ConversationStarter() {
   const mailtoHref = `mailto:${recommendedAddress}?subject=${encodeURIComponent(
     `[Stringus] ${currentTopic.label}`,
   )}&body=${encodeURIComponent(
-    message.trim() ? `${message.trim()}\n\n— ${name.trim() || 'Visitor'}` : currentTopic.prompt,
+    message.trim() ? `${message.trim()}\n\nFrom: ${name.trim() || 'Visitor'}` : currentTopic.prompt,
   )}`;
 
   return (
@@ -199,7 +199,7 @@ export default function ConversationStarter() {
         <div className="rounded-2xl border border-border bg-surface-elevated p-6 sm:p-8">
           <h2 className="font-display text-xl font-bold text-ink">Send a note directly</h2>
           <p className="mt-1.5 text-sm text-ink-muted">
-            Every message reaches the Stringus team directly — no third-party CRM or tracking
+            Every message goes straight to the Stringus team, with no third-party CRM or tracking
             scripts.
           </p>
 
@@ -325,10 +325,10 @@ export default function ConversationStarter() {
                   aria-live="polite"
                   className="rounded-xl border border-brass bg-brass-soft p-4 text-sm text-ink"
                 >
-                  <p className="font-semibold">We couldn’t deliver the form right now.</p>
+                  <p className="font-semibold">We could not send the form right now.</p>
                   <p className="mt-1 text-xs text-ink-muted">
-                    You can still send this exact message directly from your email app — everything
-                    you wrote is already filled in:
+                    You can still send this exact note from your email app, with everything you
+                    wrote already filled in:
                   </p>
                   <a
                     href={mailtoHref}

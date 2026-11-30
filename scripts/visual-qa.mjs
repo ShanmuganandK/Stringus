@@ -50,16 +50,23 @@ const SCREENSHOT_MATRIX = [
   { route: '/contact', name: 'contact-mobile-light', viewport: { width: 375, height: 812 }, dark: false, reducedMotion: 'no-preference' },
 ];
 
-const PERSONAL_IDENTITY_PATTERNS = [
+const DISALLOWED_PATTERNS = [
   /shanmuganand/i,
   /tinkushanmu/i,
   /shanmuganand-profile/i,
   /chennai/i,
   /filmmak/i,
   /\/founder/i,
-  /github\.com\/shan/i,
   /linkedin\.com/i,
   /instagram\.com/i,
+  /github\.com/i,
+  /\bdubai\b/i,
+  /\buae\b/i,
+  /PostalAddress/i,
+  /addressLocality/i,
+  /addressCountry/i,
+  /\u2014/,
+  /\u2013/,
 ];
 
 function collectHtmlFiles(dir) {
@@ -75,23 +82,13 @@ function collectHtmlFiles(dir) {
   return results;
 }
 
-function checkNoPersonalIdentityLeaks(failures) {
+function checkBuiltHtmlGuards(failures) {
   for (const file of collectHtmlFiles(DIST_DIR)) {
     const content = readFileSync(file, 'utf8');
-    for (const pattern of PERSONAL_IDENTITY_PATTERNS) {
+    for (const pattern of DISALLOWED_PATTERNS) {
       if (pattern.test(content)) {
-        failures.push(`Personal identity pattern ${pattern} leaked in built file ${file}`);
+        failures.push(`Disallowed pattern ${pattern} matched in built file ${file}`);
       }
-    }
-  }
-}
-
-function checkDubaiVisibility(failures) {
-  const required = ['index.html', 'about/index.html', 'privacy/index.html', 'contact/index.html'];
-  for (const rel of required) {
-    const full = join(DIST_DIR, rel);
-    if (!existsSync(full) || !/Dubai/i.test(readFileSync(full, 'utf8'))) {
-      failures.push(`Expected "Dubai" location text in built file ${rel}`);
     }
   }
 }
@@ -280,8 +277,7 @@ async function run() {
   let browser;
   const failures = [];
 
-  checkNoPersonalIdentityLeaks(failures);
-  checkDubaiVisibility(failures);
+  checkBuiltHtmlGuards(failures);
 
   try {
     browser = await chromium.launch({ headless: true });
