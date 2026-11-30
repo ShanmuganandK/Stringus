@@ -14,11 +14,14 @@ export const SITE = {
   name: 'Stringus',
   domain: 'https://stringus.com',
   location: 'Dubai, UAE',
+  heroHeadline: 'Stringing people together, without owning their data.',
   tagline:
-    'Independent IT and B2C consumer software organization building thoughtful, privacy-respecting apps for real everyday problems.',
+    'Stringus builds everyday technology that brings people together—putting security first, storing none of what you share, and ensuring every byte remains owned by you, exportable and usable on your own terms.',
+  brandMeaning:
+    'Stringus means “String Us”—people holding hands together in the digital world. Our solutions are stitched together for everyday life so customers stay connected while owning and exporting every piece of their own data.',
   activeFocusSummary:
     'Tinku Math is our sole active shipping focus today. Upcoming and exploratory tools stay openly documented on our studio bench until they earn full craft.',
-  operatorLine: 'Stringus · Dubai, UAE',
+  operatorLine: 'Stringus · Based in Dubai, UAE',
   contacts: {
     primary: 'hello@stringus.com',
     tinku: 'tinku@stringus.com',
@@ -34,12 +37,12 @@ export const SITE = {
     { label: 'Tinku Math Policy', href: 'https://tinku.stringus.com/privacy.html' },
   ] satisfies NavLink[],
   ethos: {
-    headline: 'An independent IT organization built for calm, trustworthy software',
+    headline: 'Why we call ourselves Stringus',
     description:
-      'Operating from Dubai, UAE, Stringus focuses on B2C consumer software designed around clear utility, device-local privacy, and respectful user experience — without surveillance business models.',
+      'In a world crowded with AI tools, social networks, and cloud form platforms that bring people together only to collect and store what they share, Stringus takes a distinct path. From Dubai, UAE, we stitch together everyday consumer solutions with security first—storing zero customer data on organization servers so every record stays owned, exportable, and usable by you.',
     principle:
-      'Build software that solves real everyday problems and respects the person holding the screen.',
-    statusNote: 'Independent IT and consumer software organization based in Dubai, UAE.',
+      'Bring people together with technology—where security comes first, we store none of your data, and every byte remains yours to export and use.',
+    statusNote: 'Independent IT organization · Based in Dubai, UAE',
   },
   topics: [
     {

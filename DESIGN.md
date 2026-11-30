@@ -20,10 +20,10 @@ Stringus builds focused consumer software in Dubai, UAE. Rather than imitating n
 
 ## 3. Signature Visual & Interactive Mechanics
 
-1. **Bespoke Hero Visual (`public/images/stringus-hero.webp`):** Minimalist architectural stoneware blocks and frosted glass prisms spanned by a taut cobalt harmonic cord anchored between brushed brass pegs — zero text artifacts, paired directly with the interactive workbench.
-2. **Resonance String (`ResonanceString.tsx`):** A physical-feeling SVG harmonic string anchored between two brass pegs in the hero workbench. Moving across or pressing any commitment node plucks the Bezier curve via damped spring physics (halting cleanly at rest, disabled under `prefers-reduced-motion`).
+1. **Bespoke Hero Visual (`public/images/stringus-hero.webp`):** Minimalist editorial artwork expressing “String Us” — diverse everyday people holding each other’s hands to form a continuous living string woven with a subtle cobalt-and-brass thread, with zero text artifacts.
+2. **Resonance String (`ResonanceString.tsx`):** A physical-feeling SVG harmonic string anchored between two brass pegs in the hero workbench. Moving across or pressing any commitment node plucks the Bezier curve via damped spring physics to explain how Stringus brings people together with security first, zero data storage, and customer-owned exportable data (halting cleanly at rest, disabled under `prefers-reduced-motion`).
 3. **Playable Tinku Math Specimen (`TinkuLiveSpecimen.tsx`):** Live, authentic Grade 1–2 interactive questions rendered in the Tinku Math spotlight band with real mascot expressions (`Tinku_Mascot.webp`, `Tinku_Happy_2.webp`, `Tinku_Encourage_2.webp`) and a tab toggle to inspect verifiable privacy & build proof.
-4. **Standard Comparator (`StandardComparator.tsx`):** Interactive side-by-side switch contrasting typical ad-funded free apps against the Stringus standard across launch, data handling, error feedback, and backup ownership.
+4. **Standard Comparator (`StandardComparator.tsx`):** Interactive side-by-side switch contrasting social/form/cloud platforms that collect and hold shared user data against Stringus’s security-first, zero-storage, customer-owned exportable model.
 5. **Studio Bench Explorer (`StudioBenchExplorer.tsx`):** Interactive specification ledger letting visitors inspect Stringus Notes, Manage Cards / Personal Vault, Nifty 50 Intraday Tracker, and Stream Interface without flattening them into repetitive cards.
 6. **Conversation Starter (`ConversationStarter.tsx`):** Topic-driven Netlify Forms contact workflow synced to `?topic=` URL parameters with instant `hello@stringus.com` clipboard copy.
 

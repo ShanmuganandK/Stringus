@@ -86,6 +86,16 @@ function checkNoPersonalIdentityLeaks(failures) {
   }
 }
 
+function checkDubaiVisibility(failures) {
+  const required = ['index.html', 'about/index.html', 'privacy/index.html', 'contact/index.html'];
+  for (const rel of required) {
+    const full = join(DIST_DIR, rel);
+    if (!existsSync(full) || !/Dubai/i.test(readFileSync(full, 'utf8'))) {
+      failures.push(`Expected "Dubai" location text in built file ${rel}`);
+    }
+  }
+}
+
 function startStaticServer() {
   return new Promise((resolve, reject) => {
     const server = createServer((req, res) => {
@@ -271,6 +281,7 @@ async function run() {
   const failures = [];
 
   checkNoPersonalIdentityLeaks(failures);
+  checkDubaiVisibility(failures);
 
   try {
     browser = await chromium.launch({ headless: true });

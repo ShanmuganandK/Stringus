@@ -10,28 +10,28 @@ interface StringNode {
 
 const NODES: StringNode[] = [
   {
-    id: 'privacy',
-    label: 'On-device privacy',
+    id: 'connected',
+    label: 'People connected, not mined',
     xPercent: 18,
     cx: 120,
     detail:
-      'Tinku Math keeps learning data on your device — zero accounts, zero ad SDKs, and zero Android OS permissions.',
+      'Stringus means stringing people together with everyday technology—without turning what you share into an organization’s data asset.',
   },
   {
-    id: 'offline',
-    label: 'Offline-first speed',
+    id: 'zero-storage',
+    label: 'Security first, zero data stored',
     xPercent: 50,
     cx: 300,
     detail:
-      'Core consumer experiences stay fast and dependable on flights, commutes, and spotty cellular connections.',
+      'Unlike social and form platforms that retain customer submissions on central servers, Stringus puts security first and does not store your data.',
   },
   {
-    id: 'calm',
-    label: 'Calm, human UX',
+    id: 'exportable',
+    label: 'Owned & exportable by you',
     xPercent: 82,
     cx: 480,
     detail:
-      'Gentle misconception hints replace harsh failure screens — respecting attention without streak guilt or dark patterns.',
+      'Every solution is stitched together so your data belongs strictly to you—always exportable and usable outside our apps.',
   },
 ];
 

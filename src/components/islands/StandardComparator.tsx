@@ -9,24 +9,32 @@ interface ComparisonRow {
 
 const ROWS: ComparisonRow[] = [
   {
-    dimension: 'First launch',
-    typicalApp: 'Account sign-up wall, email verification, and consent popups before you try anything.',
-    stringusStandard: 'Open directly into the experience with zero accounts or registration hurdles.',
+    dimension: 'Bringing people together',
+    typicalApp:
+      'Connects users while collecting, retaining, and monetizing what people share on company servers.',
+    stringusStandard:
+      'Stitches everyday solutions together to connect people—without storing your shared data on organization servers.',
   },
   {
-    dimension: 'Data & tracking',
-    typicalApp: 'Ad networks, analytics pixels, and cloud telemetry monitoring usage patterns.',
-    stringusStandard: 'Device-local persistence, zero ad SDKs, and verifiable no-tracking build guarantees.',
+    dimension: 'Security & privacy',
+    typicalApp:
+      'User content fuels ad profiling, trackers, and opaque AI data pipelines.',
+    stringusStandard:
+      'Security and privacy come first by construction, with zero ad trackers and zero hidden server storage.',
   },
   {
-    dimension: 'When you slip up',
-    typicalApp: 'Harsh red failure screens, countdown anxiety, and streak-loss guilt.',
-    stringusStandard: 'Calm guidance and targeted hints designed to keep confidence intact.',
+    dimension: 'Data ownership',
+    typicalApp:
+      'Held and controlled inside the organization’s closed cloud account.',
+    stringusStandard:
+      'Owned entirely by the customer, never by Stringus.',
   },
   {
-    dimension: 'Leaving or backing up',
-    typicalApp: 'Locked into proprietary servers or recurring paywalls to access your own records.',
-    stringusStandard: 'Portable local exports whenever you choose to move or back up.',
+    dimension: 'Export & portability',
+    typicalApp:
+      'Difficult to leave or reuse your own records elsewhere.',
+    stringusStandard:
+      'Every piece of data is built to be exported and freely usable by you.',
   },
 ];
 
@@ -38,18 +46,19 @@ export default function StandardComparator() {
       <div className="flex flex-col justify-between gap-5 border-b border-border pb-6 md:flex-row md:items-end">
         <div>
           <h2 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-            Why we refuse the usual consumer app playbook
+            How Stringus differs in an AI and cloud-first world
           </h2>
           <p className="mt-2 max-w-2xl text-base text-ink-muted">
-            Flip the switch to compare how everyday consumer software typically behaves against the
-            engineering baseline Stringus holds itself to.
+            Many platforms—from social networks to cloud forms and AI apps—bring people together
+            while keeping everything they share. Flip the switch to compare that model against
+            Stringus.
           </p>
         </div>
 
         <div
           role="group"
           aria-label="Compare app behavior standard"
-          className="grid w-full grid-cols-2 rounded-xl border border-border bg-surface p-1 sm:inline-flex sm:w-auto sm:shrink-0"
+          className="flex w-full flex-col gap-1 rounded-xl border border-border bg-surface p-1 sm:inline-flex sm:w-auto sm:flex-row sm:gap-0 sm:shrink-0"
         >
           <button
             type="button"
@@ -73,7 +82,7 @@ export default function StandardComparator() {
                 : 'text-ink-muted hover:text-ink'
             }`}
           >
-            Typical free app
+            Social &amp; form platforms
           </button>
         </div>
       </div>

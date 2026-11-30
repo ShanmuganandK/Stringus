@@ -27,6 +27,11 @@ const organizationSchema = {
   url: SITE.domain,
   description: SITE.tagline,
   email: SITE.contacts.primary,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Dubai',
+    addressCountry: 'AE',
+  },
 };
 
 const schemas = Array.isArray(jsonLd)

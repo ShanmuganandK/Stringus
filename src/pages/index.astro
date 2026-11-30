@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, ArrowUpRight, Mail, MessageSquare, ShieldCheck } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Mail, MapPin, MessageSquare, ShieldCheck } from 'lucide-react';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ResonanceString from '@/components/islands/ResonanceString';
 import TinkuLiveSpecimen from '@/components/islands/TinkuLiveSpecimen';
@@ -12,27 +12,30 @@ const tinkuProduct = PRODUCTS.find((p) => p.id === 'tinku')!;
 ---
 
 <BaseLayout
-  title="Stringus — Everyday Consumer Apps, Engineered Without the Noise"
+  title={`${SITE.name} (${SITE.location}) — ${SITE.heroHeadline}`}
   description={SITE.tagline}
 >
   <section class="mx-auto max-w-6xl px-5 pt-10 pb-16 sm:px-8 sm:pt-14 sm:pb-20">
     <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
       <div class="lg:col-span-5">
-        <h1 class="font-display text-4xl leading-[1.06] font-extrabold tracking-tight text-ink sm:text-5xl lg:text-[3.3rem]">
-          Everyday apps, engineered without the noise.
+        <h1 class="font-display text-4xl leading-[1.06] font-extrabold tracking-tight text-ink sm:text-5xl lg:text-[3.1rem]">
+          {SITE.heroHeadline}
         </h1>
 
         <p class="mt-5 text-base leading-relaxed text-ink-muted sm:text-lg">
-          <span translate="no" class="font-semibold text-ink">
-            Stringus
-          </span>{' '}
-          is an independent IT and B2C consumer software organization based in {SITE.location}.
-          Today, our active shipping focus is{' '}
-          <a href="/products/tinku" class="font-semibold text-accent hover:text-accent-hover">
-            Tinku Math
-          </a>
-          — a calm, offline-first learning app built without accounts, ads, or trackers.
+          {SITE.tagline}
         </p>
+
+        <div class="mt-5 flex flex-wrap items-center gap-2.5 text-xs font-semibold">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-elevated px-3 py-1.5 text-ink">
+            <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+            <span>{SITE.location}</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-status-live-bg px-3 py-1.5 text-status-live">
+            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Security first · Zero data stored · Fully exportable</span>
+          </span>
+        </div>
 
         <div class="mt-7 flex flex-wrap items-center gap-3">
           <a
@@ -59,12 +62,16 @@ const tinkuProduct = PRODUCTS.find((p) => p.id === 'tinku')!;
         <figure class="overflow-hidden rounded-2xl border border-border-strong bg-surface-elevated shadow-sm">
           <img
             src="/images/stringus-hero.webp"
-            alt="Minimalist studio composition of matte mineral blocks and frosted glass prisms spanned by a taut cobalt harmonic string anchored between brushed brass pegs"
+            alt="Multi-generational people standing side by side holding each other's hands to form a continuous living string woven with a delicate blue and gold thread"
             width={1376}
             height={768}
             fetchpriority="high"
             class="block h-auto w-full object-cover"
           />
+          <figcaption class="border-t border-border bg-surface-elevated px-4 py-3 text-xs leading-relaxed text-ink-muted">
+            Stringus — people holding hands across the digital world, connected without
+            surrendering ownership of their data.
+          </figcaption>
         </figure>
       </div>
     </div>
@@ -205,7 +212,7 @@ const tinkuProduct = PRODUCTS.find((p) => p.id === 'tinku')!;
               href="/privacy"
               class="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-accent hover:text-accent-hover"
             >
-              Read our privacy commitment
+              Read our privacy &amp; data ownership stance
             </a>
           </div>
         </div>

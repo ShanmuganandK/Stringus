@@ -1,16 +1,16 @@
 # Stringus Organization Website — Master Plan
 
 **Organization:** Stringus (`https://stringus.com`)  
-**Location:** Dubai, UAE (pre-registration independent IT organization — digital contacts only, no physical street address)  
+**Location:** Dubai, UAE (pre-registration independent IT organization — prominently displayed across site, JSON-LD, and privacy policy; digital contacts only, no physical street address)  
 **Digital Contacts:** `hello@stringus.com` (organization & ideas) · `tinku@stringus.com` (Tinku Math support)  
-**Mission:** Independent IT and B2C consumer software organization building thoughtful, privacy-respecting apps for real everyday problems.
+**Tagline & Philosophy:** Stringus (“String Us”) builds everyday technology that brings people together—putting security first, storing none of what you share, and ensuring every byte remains owned by you, exportable and usable on your own terms.
 
 ---
 
 ## 1. Strategic Direction & Visual Concept
 
-- **Positioning:** Human-first independent B2C software organization — privacy-by-construction, offline-first performance, calm non-punitive UX, and Web + Native mobile reach.
-- **Visual Direction:** *Precision Mineral & Signal Cobalt Workshop* ([DESIGN.md](DESIGN.md)) — bespoke hero composition (`public/images/stringus-hero.webp`), daylight-first surface palette with an intentional deep-ink dark mode, crisp display/body typography via self-hosted `@fontsource-variable` fonts, and a subtle interactive **Resonance String** motif.
+- **Positioning:** Human-first independent B2C software organization — contrasting AI/social/form platforms that store shared user data by stitching together everyday solutions where security is first, zero customer data is stored by the organization, and all data stays customer-owned, exportable, and usable.
+- **Visual Direction:** *Precision Mineral & Signal Cobalt Workshop* ([DESIGN.md](DESIGN.md)) — bespoke human-chain hero artwork (`public/images/stringus-hero.webp`, people holding hands forming a continuous string), daylight-first surface palette with an intentional deep-ink dark mode, crisp display/body typography via self-hosted `@fontsource-variable` fonts, and a subtle interactive **Resonance String** motif.
 - **Privacy Stance on `stringus.com`:** Zero third-party trackers, zero ad pixels, zero external font CDNs.
 
 ---
