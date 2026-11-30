@@ -10,7 +10,7 @@
 ## 1. Strategic Direction & Visual Concept
 
 - **Positioning:** Human-first independent B2C software organization contrasting social networks, online form tools, and AI platforms that store shared user data by connecting people while storing zero customer data and keeping every record exportable and owned by the user.
-- **Visual Direction:** *Precision Mineral & Signal Cobalt Workshop* ([DESIGN.md](DESIGN.md)) with bespoke editorial hero art (`public/images/stringus-hero.webp`, seven people each gripping the same shared cobalt-and-brass string; previous holding-hands artwork preserved in `assets-archive/`), daylight-first surface palette + dark mode, self-hosted `@fontsource-variable` fonts, and human-authored copy free of long hyphens (`—`/`–`) or AI tells.
+- **Visual Direction:** *Precision Mineral & Signal Cobalt Workshop* ([DESIGN.md](DESIGN.md)) with bespoke editorial hero art (`public/images/stringus-hero.webp`, seven people before an optimistic rising-sun horizon each holding the same sleek luminous cobalt-and-gold digital string; previous holding-hands and braided-rope artwork preserved in `assets-archive/`), daylight-first surface palette + dark mode, self-hosted `@fontsource-variable` fonts, and human-authored copy free of long hyphens (`—`/`–`) or AI tells.
 - **Privacy Stance on `stringus.com`:** Zero third-party trackers, zero ad pixels, zero external font CDNs.
 
 ---
